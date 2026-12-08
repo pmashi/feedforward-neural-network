@@ -1,0 +1,4535 @@
+{
+  "benchmark": 5,
+  "name": "Human activity recognition",
+  "target": "activity",
+  "classes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "feature_names": [
+    "1_tBodyAcc-mean()-X",
+    "2_tBodyAcc-mean()-Y",
+    "3_tBodyAcc-mean()-Z",
+    "4_tBodyAcc-std()-X",
+    "5_tBodyAcc-std()-Y",
+    "6_tBodyAcc-std()-Z",
+    "7_tBodyAcc-mad()-X",
+    "8_tBodyAcc-mad()-Y",
+    "9_tBodyAcc-mad()-Z",
+    "10_tBodyAcc-max()-X",
+    "11_tBodyAcc-max()-Y",
+    "12_tBodyAcc-max()-Z",
+    "13_tBodyAcc-min()-X",
+    "14_tBodyAcc-min()-Y",
+    "15_tBodyAcc-min()-Z",
+    "16_tBodyAcc-sma()",
+    "17_tBodyAcc-energy()-X",
+    "18_tBodyAcc-energy()-Y",
+    "19_tBodyAcc-energy()-Z",
+    "20_tBodyAcc-iqr()-X",
+    "21_tBodyAcc-iqr()-Y",
+    "22_tBodyAcc-iqr()-Z",
+    "23_tBodyAcc-entropy()-X",
+    "24_tBodyAcc-entropy()-Y",
+    "25_tBodyAcc-entropy()-Z",
+    "26_tBodyAcc-arCoeff()-X,1",
+    "27_tBodyAcc-arCoeff()-X,2",
+    "28_tBodyAcc-arCoeff()-X,3",
+    "29_tBodyAcc-arCoeff()-X,4",
+    "30_tBodyAcc-arCoeff()-Y,1",
+    "31_tBodyAcc-arCoeff()-Y,2",
+    "32_tBodyAcc-arCoeff()-Y,3",
+    "33_tBodyAcc-arCoeff()-Y,4",
+    "34_tBodyAcc-arCoeff()-Z,1",
+    "35_tBodyAcc-arCoeff()-Z,2",
+    "36_tBodyAcc-arCoeff()-Z,3",
+    "37_tBodyAcc-arCoeff()-Z,4",
+    "38_tBodyAcc-correlation()-X,Y",
+    "39_tBodyAcc-correlation()-X,Z",
+    "40_tBodyAcc-correlation()-Y,Z",
+    "41_tGravityAcc-mean()-X",
+    "42_tGravityAcc-mean()-Y",
+    "43_tGravityAcc-mean()-Z",
+    "44_tGravityAcc-std()-X",
+    "45_tGravityAcc-std()-Y",
+    "46_tGravityAcc-std()-Z",
+    "47_tGravityAcc-mad()-X",
+    "48_tGravityAcc-mad()-Y",
+    "49_tGravityAcc-mad()-Z",
+    "50_tGravityAcc-max()-X",
+    "51_tGravityAcc-max()-Y",
+    "52_tGravityAcc-max()-Z",
+    "53_tGravityAcc-min()-X",
+    "54_tGravityAcc-min()-Y",
+    "55_tGravityAcc-min()-Z",
+    "56_tGravityAcc-sma()",
+    "57_tGravityAcc-energy()-X",
+    "58_tGravityAcc-energy()-Y",
+    "59_tGravityAcc-energy()-Z",
+    "60_tGravityAcc-iqr()-X",
+    "61_tGravityAcc-iqr()-Y",
+    "62_tGravityAcc-iqr()-Z",
+    "63_tGravityAcc-entropy()-X",
+    "64_tGravityAcc-entropy()-Y",
+    "65_tGravityAcc-entropy()-Z",
+    "66_tGravityAcc-arCoeff()-X,1",
+    "67_tGravityAcc-arCoeff()-X,2",
+    "68_tGravityAcc-arCoeff()-X,3",
+    "69_tGravityAcc-arCoeff()-X,4",
+    "70_tGravityAcc-arCoeff()-Y,1",
+    "71_tGravityAcc-arCoeff()-Y,2",
+    "72_tGravityAcc-arCoeff()-Y,3",
+    "73_tGravityAcc-arCoeff()-Y,4",
+    "74_tGravityAcc-arCoeff()-Z,1",
+    "75_tGravityAcc-arCoeff()-Z,2",
+    "76_tGravityAcc-arCoeff()-Z,3",
+    "77_tGravityAcc-arCoeff()-Z,4",
+    "78_tGravityAcc-correlation()-X,Y",
+    "79_tGravityAcc-correlation()-X,Z",
+    "80_tGravityAcc-correlation()-Y,Z",
+    "81_tBodyAccJerk-mean()-X",
+    "82_tBodyAccJerk-mean()-Y",
+    "83_tBodyAccJerk-mean()-Z",
+    "84_tBodyAccJerk-std()-X",
+    "85_tBodyAccJerk-std()-Y",
+    "86_tBodyAccJerk-std()-Z",
+    "87_tBodyAccJerk-mad()-X",
+    "88_tBodyAccJerk-mad()-Y",
+    "89_tBodyAccJerk-mad()-Z",
+    "90_tBodyAccJerk-max()-X",
+    "91_tBodyAccJerk-max()-Y",
+    "92_tBodyAccJerk-max()-Z",
+    "93_tBodyAccJerk-min()-X",
+    "94_tBodyAccJerk-min()-Y",
+    "95_tBodyAccJerk-min()-Z",
+    "96_tBodyAccJerk-sma()",
+    "97_tBodyAccJerk-energy()-X",
+    "98_tBodyAccJerk-energy()-Y",
+    "99_tBodyAccJerk-energy()-Z",
+    "100_tBodyAccJerk-iqr()-X",
+    "101_tBodyAccJerk-iqr()-Y",
+    "102_tBodyAccJerk-iqr()-Z",
+    "103_tBodyAccJerk-entropy()-X",
+    "104_tBodyAccJerk-entropy()-Y",
+    "105_tBodyAccJerk-entropy()-Z",
+    "106_tBodyAccJerk-arCoeff()-X,1",
+    "107_tBodyAccJerk-arCoeff()-X,2",
+    "108_tBodyAccJerk-arCoeff()-X,3",
+    "109_tBodyAccJerk-arCoeff()-X,4",
+    "110_tBodyAccJerk-arCoeff()-Y,1",
+    "111_tBodyAccJerk-arCoeff()-Y,2",
+    "112_tBodyAccJerk-arCoeff()-Y,3",
+    "113_tBodyAccJerk-arCoeff()-Y,4",
+    "114_tBodyAccJerk-arCoeff()-Z,1",
+    "115_tBodyAccJerk-arCoeff()-Z,2",
+    "116_tBodyAccJerk-arCoeff()-Z,3",
+    "117_tBodyAccJerk-arCoeff()-Z,4",
+    "118_tBodyAccJerk-correlation()-X,Y",
+    "119_tBodyAccJerk-correlation()-X,Z",
+    "120_tBodyAccJerk-correlation()-Y,Z",
+    "121_tBodyGyro-mean()-X",
+    "122_tBodyGyro-mean()-Y",
+    "123_tBodyGyro-mean()-Z",
+    "124_tBodyGyro-std()-X",
+    "125_tBodyGyro-std()-Y",
+    "126_tBodyGyro-std()-Z",
+    "127_tBodyGyro-mad()-X",
+    "128_tBodyGyro-mad()-Y",
+    "129_tBodyGyro-mad()-Z",
+    "130_tBodyGyro-max()-X",
+    "131_tBodyGyro-max()-Y",
+    "132_tBodyGyro-max()-Z",
+    "133_tBodyGyro-min()-X",
+    "134_tBodyGyro-min()-Y",
+    "135_tBodyGyro-min()-Z",
+    "136_tBodyGyro-sma()",
+    "137_tBodyGyro-energy()-X",
+    "138_tBodyGyro-energy()-Y",
+    "139_tBodyGyro-energy()-Z",
+    "140_tBodyGyro-iqr()-X",
+    "141_tBodyGyro-iqr()-Y",
+    "142_tBodyGyro-iqr()-Z",
+    "143_tBodyGyro-entropy()-X",
+    "144_tBodyGyro-entropy()-Y",
+    "145_tBodyGyro-entropy()-Z",
+    "146_tBodyGyro-arCoeff()-X,1",
+    "147_tBodyGyro-arCoeff()-X,2",
+    "148_tBodyGyro-arCoeff()-X,3",
+    "149_tBodyGyro-arCoeff()-X,4",
+    "150_tBodyGyro-arCoeff()-Y,1",
+    "151_tBodyGyro-arCoeff()-Y,2",
+    "152_tBodyGyro-arCoeff()-Y,3",
+    "153_tBodyGyro-arCoeff()-Y,4",
+    "154_tBodyGyro-arCoeff()-Z,1",
+    "155_tBodyGyro-arCoeff()-Z,2",
+    "156_tBodyGyro-arCoeff()-Z,3",
+    "157_tBodyGyro-arCoeff()-Z,4",
+    "158_tBodyGyro-correlation()-X,Y",
+    "159_tBodyGyro-correlation()-X,Z",
+    "160_tBodyGyro-correlation()-Y,Z",
+    "161_tBodyGyroJerk-mean()-X",
+    "162_tBodyGyroJerk-mean()-Y",
+    "163_tBodyGyroJerk-mean()-Z",
+    "164_tBodyGyroJerk-std()-X",
+    "165_tBodyGyroJerk-std()-Y",
+    "166_tBodyGyroJerk-std()-Z",
+    "167_tBodyGyroJerk-mad()-X",
+    "168_tBodyGyroJerk-mad()-Y",
+    "169_tBodyGyroJerk-mad()-Z",
+    "170_tBodyGyroJerk-max()-X",
+    "171_tBodyGyroJerk-max()-Y",
+    "172_tBodyGyroJerk-max()-Z",
+    "173_tBodyGyroJerk-min()-X",
+    "174_tBodyGyroJerk-min()-Y",
+    "175_tBodyGyroJerk-min()-Z",
+    "176_tBodyGyroJerk-sma()",
+    "177_tBodyGyroJerk-energy()-X",
+    "178_tBodyGyroJerk-energy()-Y",
+    "179_tBodyGyroJerk-energy()-Z",
+    "180_tBodyGyroJerk-iqr()-X",
+    "181_tBodyGyroJerk-iqr()-Y",
+    "182_tBodyGyroJerk-iqr()-Z",
+    "183_tBodyGyroJerk-entropy()-X",
+    "184_tBodyGyroJerk-entropy()-Y",
+    "185_tBodyGyroJerk-entropy()-Z",
+    "186_tBodyGyroJerk-arCoeff()-X,1",
+    "187_tBodyGyroJerk-arCoeff()-X,2",
+    "188_tBodyGyroJerk-arCoeff()-X,3",
+    "189_tBodyGyroJerk-arCoeff()-X,4",
+    "190_tBodyGyroJerk-arCoeff()-Y,1",
+    "191_tBodyGyroJerk-arCoeff()-Y,2",
+    "192_tBodyGyroJerk-arCoeff()-Y,3",
+    "193_tBodyGyroJerk-arCoeff()-Y,4",
+    "194_tBodyGyroJerk-arCoeff()-Z,1",
+    "195_tBodyGyroJerk-arCoeff()-Z,2",
+    "196_tBodyGyroJerk-arCoeff()-Z,3",
+    "197_tBodyGyroJerk-arCoeff()-Z,4",
+    "198_tBodyGyroJerk-correlation()-X,Y",
+    "199_tBodyGyroJerk-correlation()-X,Z",
+    "200_tBodyGyroJerk-correlation()-Y,Z",
+    "201_tBodyAccMag-mean()",
+    "202_tBodyAccMag-std()",
+    "203_tBodyAccMag-mad()",
+    "204_tBodyAccMag-max()",
+    "205_tBodyAccMag-min()",
+    "206_tBodyAccMag-sma()",
+    "207_tBodyAccMag-energy()",
+    "208_tBodyAccMag-iqr()",
+    "209_tBodyAccMag-entropy()",
+    "210_tBodyAccMag-arCoeff()1",
+    "211_tBodyAccMag-arCoeff()2",
+    "212_tBodyAccMag-arCoeff()3",
+    "213_tBodyAccMag-arCoeff()4",
+    "214_tGravityAccMag-mean()",
+    "215_tGravityAccMag-std()",
+    "216_tGravityAccMag-mad()",
+    "217_tGravityAccMag-max()",
+    "218_tGravityAccMag-min()",
+    "219_tGravityAccMag-sma()",
+    "220_tGravityAccMag-energy()",
+    "221_tGravityAccMag-iqr()",
+    "222_tGravityAccMag-entropy()",
+    "223_tGravityAccMag-arCoeff()1",
+    "224_tGravityAccMag-arCoeff()2",
+    "225_tGravityAccMag-arCoeff()3",
+    "226_tGravityAccMag-arCoeff()4",
+    "227_tBodyAccJerkMag-mean()",
+    "228_tBodyAccJerkMag-std()",
+    "229_tBodyAccJerkMag-mad()",
+    "230_tBodyAccJerkMag-max()",
+    "231_tBodyAccJerkMag-min()",
+    "232_tBodyAccJerkMag-sma()",
+    "233_tBodyAccJerkMag-energy()",
+    "234_tBodyAccJerkMag-iqr()",
+    "235_tBodyAccJerkMag-entropy()",
+    "236_tBodyAccJerkMag-arCoeff()1",
+    "237_tBodyAccJerkMag-arCoeff()2",
+    "238_tBodyAccJerkMag-arCoeff()3",
+    "239_tBodyAccJerkMag-arCoeff()4",
+    "240_tBodyGyroMag-mean()",
+    "241_tBodyGyroMag-std()",
+    "242_tBodyGyroMag-mad()",
+    "243_tBodyGyroMag-max()",
+    "244_tBodyGyroMag-min()",
+    "245_tBodyGyroMag-sma()",
+    "246_tBodyGyroMag-energy()",
+    "247_tBodyGyroMag-iqr()",
+    "248_tBodyGyroMag-entropy()",
+    "249_tBodyGyroMag-arCoeff()1",
+    "250_tBodyGyroMag-arCoeff()2",
+    "251_tBodyGyroMag-arCoeff()3",
+    "252_tBodyGyroMag-arCoeff()4",
+    "253_tBodyGyroJerkMag-mean()",
+    "254_tBodyGyroJerkMag-std()",
+    "255_tBodyGyroJerkMag-mad()",
+    "256_tBodyGyroJerkMag-max()",
+    "257_tBodyGyroJerkMag-min()",
+    "258_tBodyGyroJerkMag-sma()",
+    "259_tBodyGyroJerkMag-energy()",
+    "260_tBodyGyroJerkMag-iqr()",
+    "261_tBodyGyroJerkMag-entropy()",
+    "262_tBodyGyroJerkMag-arCoeff()1",
+    "263_tBodyGyroJerkMag-arCoeff()2",
+    "264_tBodyGyroJerkMag-arCoeff()3",
+    "265_tBodyGyroJerkMag-arCoeff()4",
+    "266_fBodyAcc-mean()-X",
+    "267_fBodyAcc-mean()-Y",
+    "268_fBodyAcc-mean()-Z",
+    "269_fBodyAcc-std()-X",
+    "270_fBodyAcc-std()-Y",
+    "271_fBodyAcc-std()-Z",
+    "272_fBodyAcc-mad()-X",
+    "273_fBodyAcc-mad()-Y",
+    "274_fBodyAcc-mad()-Z",
+    "275_fBodyAcc-max()-X",
+    "276_fBodyAcc-max()-Y",
+    "277_fBodyAcc-max()-Z",
+    "278_fBodyAcc-min()-X",
+    "279_fBodyAcc-min()-Y",
+    "280_fBodyAcc-min()-Z",
+    "281_fBodyAcc-sma()",
+    "282_fBodyAcc-energy()-X",
+    "283_fBodyAcc-energy()-Y",
+    "284_fBodyAcc-energy()-Z",
+    "285_fBodyAcc-iqr()-X",
+    "286_fBodyAcc-iqr()-Y",
+    "287_fBodyAcc-iqr()-Z",
+    "288_fBodyAcc-entropy()-X",
+    "289_fBodyAcc-entropy()-Y",
+    "290_fBodyAcc-entropy()-Z",
+    "291_fBodyAcc-maxInds-X",
+    "292_fBodyAcc-maxInds-Y",
+    "293_fBodyAcc-maxInds-Z",
+    "294_fBodyAcc-meanFreq()-X",
+    "295_fBodyAcc-meanFreq()-Y",
+    "296_fBodyAcc-meanFreq()-Z",
+    "297_fBodyAcc-skewness()-X",
+    "298_fBodyAcc-kurtosis()-X",
+    "299_fBodyAcc-skewness()-Y",
+    "300_fBodyAcc-kurtosis()-Y",
+    "301_fBodyAcc-skewness()-Z",
+    "302_fBodyAcc-kurtosis()-Z",
+    "303_fBodyAcc-bandsEnergy()-1,8",
+    "304_fBodyAcc-bandsEnergy()-9,16",
+    "305_fBodyAcc-bandsEnergy()-17,24",
+    "306_fBodyAcc-bandsEnergy()-25,32",
+    "307_fBodyAcc-bandsEnergy()-33,40",
+    "308_fBodyAcc-bandsEnergy()-41,48",
+    "309_fBodyAcc-bandsEnergy()-49,56",
+    "310_fBodyAcc-bandsEnergy()-57,64",
+    "311_fBodyAcc-bandsEnergy()-1,16",
+    "312_fBodyAcc-bandsEnergy()-17,32",
+    "313_fBodyAcc-bandsEnergy()-33,48",
+    "314_fBodyAcc-bandsEnergy()-49,64",
+    "315_fBodyAcc-bandsEnergy()-1,24",
+    "316_fBodyAcc-bandsEnergy()-25,48",
+    "317_fBodyAcc-bandsEnergy()-1,8",
+    "318_fBodyAcc-bandsEnergy()-9,16",
+    "319_fBodyAcc-bandsEnergy()-17,24",
+    "320_fBodyAcc-bandsEnergy()-25,32",
+    "321_fBodyAcc-bandsEnergy()-33,40",
+    "322_fBodyAcc-bandsEnergy()-41,48",
+    "323_fBodyAcc-bandsEnergy()-49,56",
+    "324_fBodyAcc-bandsEnergy()-57,64",
+    "325_fBodyAcc-bandsEnergy()-1,16",
+    "326_fBodyAcc-bandsEnergy()-17,32",
+    "327_fBodyAcc-bandsEnergy()-33,48",
+    "328_fBodyAcc-bandsEnergy()-49,64",
+    "329_fBodyAcc-bandsEnergy()-1,24",
+    "330_fBodyAcc-bandsEnergy()-25,48",
+    "331_fBodyAcc-bandsEnergy()-1,8",
+    "332_fBodyAcc-bandsEnergy()-9,16",
+    "333_fBodyAcc-bandsEnergy()-17,24",
+    "334_fBodyAcc-bandsEnergy()-25,32",
+    "335_fBodyAcc-bandsEnergy()-33,40",
+    "336_fBodyAcc-bandsEnergy()-41,48",
+    "337_fBodyAcc-bandsEnergy()-49,56",
+    "338_fBodyAcc-bandsEnergy()-57,64",
+    "339_fBodyAcc-bandsEnergy()-1,16",
+    "340_fBodyAcc-bandsEnergy()-17,32",
+    "341_fBodyAcc-bandsEnergy()-33,48",
+    "342_fBodyAcc-bandsEnergy()-49,64",
+    "343_fBodyAcc-bandsEnergy()-1,24",
+    "344_fBodyAcc-bandsEnergy()-25,48",
+    "345_fBodyAccJerk-mean()-X",
+    "346_fBodyAccJerk-mean()-Y",
+    "347_fBodyAccJerk-mean()-Z",
+    "348_fBodyAccJerk-std()-X",
+    "349_fBodyAccJerk-std()-Y",
+    "350_fBodyAccJerk-std()-Z",
+    "351_fBodyAccJerk-mad()-X",
+    "352_fBodyAccJerk-mad()-Y",
+    "353_fBodyAccJerk-mad()-Z",
+    "354_fBodyAccJerk-max()-X",
+    "355_fBodyAccJerk-max()-Y",
+    "356_fBodyAccJerk-max()-Z",
+    "357_fBodyAccJerk-min()-X",
+    "358_fBodyAccJerk-min()-Y",
+    "359_fBodyAccJerk-min()-Z",
+    "360_fBodyAccJerk-sma()",
+    "361_fBodyAccJerk-energy()-X",
+    "362_fBodyAccJerk-energy()-Y",
+    "363_fBodyAccJerk-energy()-Z",
+    "364_fBodyAccJerk-iqr()-X",
+    "365_fBodyAccJerk-iqr()-Y",
+    "366_fBodyAccJerk-iqr()-Z",
+    "367_fBodyAccJerk-entropy()-X",
+    "368_fBodyAccJerk-entropy()-Y",
+    "369_fBodyAccJerk-entropy()-Z",
+    "370_fBodyAccJerk-maxInds-X",
+    "371_fBodyAccJerk-maxInds-Y",
+    "372_fBodyAccJerk-maxInds-Z",
+    "373_fBodyAccJerk-meanFreq()-X",
+    "374_fBodyAccJerk-meanFreq()-Y",
+    "375_fBodyAccJerk-meanFreq()-Z",
+    "376_fBodyAccJerk-skewness()-X",
+    "377_fBodyAccJerk-kurtosis()-X",
+    "378_fBodyAccJerk-skewness()-Y",
+    "379_fBodyAccJerk-kurtosis()-Y",
+    "380_fBodyAccJerk-skewness()-Z",
+    "381_fBodyAccJerk-kurtosis()-Z",
+    "382_fBodyAccJerk-bandsEnergy()-1,8",
+    "383_fBodyAccJerk-bandsEnergy()-9,16",
+    "384_fBodyAccJerk-bandsEnergy()-17,24",
+    "385_fBodyAccJerk-bandsEnergy()-25,32",
+    "386_fBodyAccJerk-bandsEnergy()-33,40",
+    "387_fBodyAccJerk-bandsEnergy()-41,48",
+    "388_fBodyAccJerk-bandsEnergy()-49,56",
+    "389_fBodyAccJerk-bandsEnergy()-57,64",
+    "390_fBodyAccJerk-bandsEnergy()-1,16",
+    "391_fBodyAccJerk-bandsEnergy()-17,32",
+    "392_fBodyAccJerk-bandsEnergy()-33,48",
+    "393_fBodyAccJerk-bandsEnergy()-49,64",
+    "394_fBodyAccJerk-bandsEnergy()-1,24",
+    "395_fBodyAccJerk-bandsEnergy()-25,48",
+    "396_fBodyAccJerk-bandsEnergy()-1,8",
+    "397_fBodyAccJerk-bandsEnergy()-9,16",
+    "398_fBodyAccJerk-bandsEnergy()-17,24",
+    "399_fBodyAccJerk-bandsEnergy()-25,32",
+    "400_fBodyAccJerk-bandsEnergy()-33,40",
+    "401_fBodyAccJerk-bandsEnergy()-41,48",
+    "402_fBodyAccJerk-bandsEnergy()-49,56",
+    "403_fBodyAccJerk-bandsEnergy()-57,64",
+    "404_fBodyAccJerk-bandsEnergy()-1,16",
+    "405_fBodyAccJerk-bandsEnergy()-17,32",
+    "406_fBodyAccJerk-bandsEnergy()-33,48",
+    "407_fBodyAccJerk-bandsEnergy()-49,64",
+    "408_fBodyAccJerk-bandsEnergy()-1,24",
+    "409_fBodyAccJerk-bandsEnergy()-25,48",
+    "410_fBodyAccJerk-bandsEnergy()-1,8",
+    "411_fBodyAccJerk-bandsEnergy()-9,16",
+    "412_fBodyAccJerk-bandsEnergy()-17,24",
+    "413_fBodyAccJerk-bandsEnergy()-25,32",
+    "414_fBodyAccJerk-bandsEnergy()-33,40",
+    "415_fBodyAccJerk-bandsEnergy()-41,48",
+    "416_fBodyAccJerk-bandsEnergy()-49,56",
+    "417_fBodyAccJerk-bandsEnergy()-57,64",
+    "418_fBodyAccJerk-bandsEnergy()-1,16",
+    "419_fBodyAccJerk-bandsEnergy()-17,32",
+    "420_fBodyAccJerk-bandsEnergy()-33,48",
+    "421_fBodyAccJerk-bandsEnergy()-49,64",
+    "422_fBodyAccJerk-bandsEnergy()-1,24",
+    "423_fBodyAccJerk-bandsEnergy()-25,48",
+    "424_fBodyGyro-mean()-X",
+    "425_fBodyGyro-mean()-Y",
+    "426_fBodyGyro-mean()-Z",
+    "427_fBodyGyro-std()-X",
+    "428_fBodyGyro-std()-Y",
+    "429_fBodyGyro-std()-Z",
+    "430_fBodyGyro-mad()-X",
+    "431_fBodyGyro-mad()-Y",
+    "432_fBodyGyro-mad()-Z",
+    "433_fBodyGyro-max()-X",
+    "434_fBodyGyro-max()-Y",
+    "435_fBodyGyro-max()-Z",
+    "436_fBodyGyro-min()-X",
+    "437_fBodyGyro-min()-Y",
+    "438_fBodyGyro-min()-Z",
+    "439_fBodyGyro-sma()",
+    "440_fBodyGyro-energy()-X",
+    "441_fBodyGyro-energy()-Y",
+    "442_fBodyGyro-energy()-Z",
+    "443_fBodyGyro-iqr()-X",
+    "444_fBodyGyro-iqr()-Y",
+    "445_fBodyGyro-iqr()-Z",
+    "446_fBodyGyro-entropy()-X",
+    "447_fBodyGyro-entropy()-Y",
+    "448_fBodyGyro-entropy()-Z",
+    "449_fBodyGyro-maxInds-X",
+    "450_fBodyGyro-maxInds-Y",
+    "451_fBodyGyro-maxInds-Z",
+    "452_fBodyGyro-meanFreq()-X",
+    "453_fBodyGyro-meanFreq()-Y",
+    "454_fBodyGyro-meanFreq()-Z",
+    "455_fBodyGyro-skewness()-X",
+    "456_fBodyGyro-kurtosis()-X",
+    "457_fBodyGyro-skewness()-Y",
+    "458_fBodyGyro-kurtosis()-Y",
+    "459_fBodyGyro-skewness()-Z",
+    "460_fBodyGyro-kurtosis()-Z",
+    "461_fBodyGyro-bandsEnergy()-1,8",
+    "462_fBodyGyro-bandsEnergy()-9,16",
+    "463_fBodyGyro-bandsEnergy()-17,24",
+    "464_fBodyGyro-bandsEnergy()-25,32",
+    "465_fBodyGyro-bandsEnergy()-33,40",
+    "466_fBodyGyro-bandsEnergy()-41,48",
+    "467_fBodyGyro-bandsEnergy()-49,56",
+    "468_fBodyGyro-bandsEnergy()-57,64",
+    "469_fBodyGyro-bandsEnergy()-1,16",
+    "470_fBodyGyro-bandsEnergy()-17,32",
+    "471_fBodyGyro-bandsEnergy()-33,48",
+    "472_fBodyGyro-bandsEnergy()-49,64",
+    "473_fBodyGyro-bandsEnergy()-1,24",
+    "474_fBodyGyro-bandsEnergy()-25,48",
+    "475_fBodyGyro-bandsEnergy()-1,8",
+    "476_fBodyGyro-bandsEnergy()-9,16",
+    "477_fBodyGyro-bandsEnergy()-17,24",
+    "478_fBodyGyro-bandsEnergy()-25,32",
+    "479_fBodyGyro-bandsEnergy()-33,40",
+    "480_fBodyGyro-bandsEnergy()-41,48",
+    "481_fBodyGyro-bandsEnergy()-49,56",
+    "482_fBodyGyro-bandsEnergy()-57,64",
+    "483_fBodyGyro-bandsEnergy()-1,16",
+    "484_fBodyGyro-bandsEnergy()-17,32",
+    "485_fBodyGyro-bandsEnergy()-33,48",
+    "486_fBodyGyro-bandsEnergy()-49,64",
+    "487_fBodyGyro-bandsEnergy()-1,24",
+    "488_fBodyGyro-bandsEnergy()-25,48",
+    "489_fBodyGyro-bandsEnergy()-1,8",
+    "490_fBodyGyro-bandsEnergy()-9,16",
+    "491_fBodyGyro-bandsEnergy()-17,24",
+    "492_fBodyGyro-bandsEnergy()-25,32",
+    "493_fBodyGyro-bandsEnergy()-33,40",
+    "494_fBodyGyro-bandsEnergy()-41,48",
+    "495_fBodyGyro-bandsEnergy()-49,56",
+    "496_fBodyGyro-bandsEnergy()-57,64",
+    "497_fBodyGyro-bandsEnergy()-1,16",
+    "498_fBodyGyro-bandsEnergy()-17,32",
+    "499_fBodyGyro-bandsEnergy()-33,48",
+    "500_fBodyGyro-bandsEnergy()-49,64",
+    "501_fBodyGyro-bandsEnergy()-1,24",
+    "502_fBodyGyro-bandsEnergy()-25,48",
+    "503_fBodyAccMag-mean()",
+    "504_fBodyAccMag-std()",
+    "505_fBodyAccMag-mad()",
+    "506_fBodyAccMag-max()",
+    "507_fBodyAccMag-min()",
+    "508_fBodyAccMag-sma()",
+    "509_fBodyAccMag-energy()",
+    "510_fBodyAccMag-iqr()",
+    "511_fBodyAccMag-entropy()",
+    "512_fBodyAccMag-maxInds",
+    "513_fBodyAccMag-meanFreq()",
+    "514_fBodyAccMag-skewness()",
+    "515_fBodyAccMag-kurtosis()",
+    "516_fBodyBodyAccJerkMag-mean()",
+    "517_fBodyBodyAccJerkMag-std()",
+    "518_fBodyBodyAccJerkMag-mad()",
+    "519_fBodyBodyAccJerkMag-max()",
+    "520_fBodyBodyAccJerkMag-min()",
+    "521_fBodyBodyAccJerkMag-sma()",
+    "522_fBodyBodyAccJerkMag-energy()",
+    "523_fBodyBodyAccJerkMag-iqr()",
+    "524_fBodyBodyAccJerkMag-entropy()",
+    "525_fBodyBodyAccJerkMag-maxInds",
+    "526_fBodyBodyAccJerkMag-meanFreq()",
+    "527_fBodyBodyAccJerkMag-skewness()",
+    "528_fBodyBodyAccJerkMag-kurtosis()",
+    "529_fBodyBodyGyroMag-mean()",
+    "530_fBodyBodyGyroMag-std()",
+    "531_fBodyBodyGyroMag-mad()",
+    "532_fBodyBodyGyroMag-max()",
+    "533_fBodyBodyGyroMag-min()",
+    "534_fBodyBodyGyroMag-sma()",
+    "535_fBodyBodyGyroMag-energy()",
+    "536_fBodyBodyGyroMag-iqr()",
+    "537_fBodyBodyGyroMag-entropy()",
+    "538_fBodyBodyGyroMag-maxInds",
+    "539_fBodyBodyGyroMag-meanFreq()",
+    "540_fBodyBodyGyroMag-skewness()",
+    "541_fBodyBodyGyroMag-kurtosis()",
+    "542_fBodyBodyGyroJerkMag-mean()",
+    "543_fBodyBodyGyroJerkMag-std()",
+    "544_fBodyBodyGyroJerkMag-mad()",
+    "545_fBodyBodyGyroJerkMag-max()",
+    "546_fBodyBodyGyroJerkMag-min()",
+    "547_fBodyBodyGyroJerkMag-sma()",
+    "548_fBodyBodyGyroJerkMag-energy()",
+    "549_fBodyBodyGyroJerkMag-iqr()",
+    "550_fBodyBodyGyroJerkMag-entropy()",
+    "551_fBodyBodyGyroJerkMag-maxInds",
+    "552_fBodyBodyGyroJerkMag-meanFreq()",
+    "553_fBodyBodyGyroJerkMag-skewness()",
+    "554_fBodyBodyGyroJerkMag-kurtosis()",
+    "555_angle(tBodyAccMean,gravity)",
+    "556_angle(tBodyAccJerkMean),gravityMean)",
+    "557_angle(tBodyGyroMean,gravityMean)",
+    "558_angle(tBodyGyroJerkMean,gravityMean)",
+    "559_angle(X,gravityMean)",
+    "560_angle(Y,gravityMean)",
+    "561_angle(Z,gravityMean)"
+  ],
+  "raw_feature_names": [
+    "1_tBodyAcc-mean()-X",
+    "2_tBodyAcc-mean()-Y",
+    "3_tBodyAcc-mean()-Z",
+    "4_tBodyAcc-std()-X",
+    "5_tBodyAcc-std()-Y",
+    "6_tBodyAcc-std()-Z",
+    "7_tBodyAcc-mad()-X",
+    "8_tBodyAcc-mad()-Y",
+    "9_tBodyAcc-mad()-Z",
+    "10_tBodyAcc-max()-X",
+    "11_tBodyAcc-max()-Y",
+    "12_tBodyAcc-max()-Z",
+    "13_tBodyAcc-min()-X",
+    "14_tBodyAcc-min()-Y",
+    "15_tBodyAcc-min()-Z",
+    "16_tBodyAcc-sma()",
+    "17_tBodyAcc-energy()-X",
+    "18_tBodyAcc-energy()-Y",
+    "19_tBodyAcc-energy()-Z",
+    "20_tBodyAcc-iqr()-X",
+    "21_tBodyAcc-iqr()-Y",
+    "22_tBodyAcc-iqr()-Z",
+    "23_tBodyAcc-entropy()-X",
+    "24_tBodyAcc-entropy()-Y",
+    "25_tBodyAcc-entropy()-Z",
+    "26_tBodyAcc-arCoeff()-X,1",
+    "27_tBodyAcc-arCoeff()-X,2",
+    "28_tBodyAcc-arCoeff()-X,3",
+    "29_tBodyAcc-arCoeff()-X,4",
+    "30_tBodyAcc-arCoeff()-Y,1",
+    "31_tBodyAcc-arCoeff()-Y,2",
+    "32_tBodyAcc-arCoeff()-Y,3",
+    "33_tBodyAcc-arCoeff()-Y,4",
+    "34_tBodyAcc-arCoeff()-Z,1",
+    "35_tBodyAcc-arCoeff()-Z,2",
+    "36_tBodyAcc-arCoeff()-Z,3",
+    "37_tBodyAcc-arCoeff()-Z,4",
+    "38_tBodyAcc-correlation()-X,Y",
+    "39_tBodyAcc-correlation()-X,Z",
+    "40_tBodyAcc-correlation()-Y,Z",
+    "41_tGravityAcc-mean()-X",
+    "42_tGravityAcc-mean()-Y",
+    "43_tGravityAcc-mean()-Z",
+    "44_tGravityAcc-std()-X",
+    "45_tGravityAcc-std()-Y",
+    "46_tGravityAcc-std()-Z",
+    "47_tGravityAcc-mad()-X",
+    "48_tGravityAcc-mad()-Y",
+    "49_tGravityAcc-mad()-Z",
+    "50_tGravityAcc-max()-X",
+    "51_tGravityAcc-max()-Y",
+    "52_tGravityAcc-max()-Z",
+    "53_tGravityAcc-min()-X",
+    "54_tGravityAcc-min()-Y",
+    "55_tGravityAcc-min()-Z",
+    "56_tGravityAcc-sma()",
+    "57_tGravityAcc-energy()-X",
+    "58_tGravityAcc-energy()-Y",
+    "59_tGravityAcc-energy()-Z",
+    "60_tGravityAcc-iqr()-X",
+    "61_tGravityAcc-iqr()-Y",
+    "62_tGravityAcc-iqr()-Z",
+    "63_tGravityAcc-entropy()-X",
+    "64_tGravityAcc-entropy()-Y",
+    "65_tGravityAcc-entropy()-Z",
+    "66_tGravityAcc-arCoeff()-X,1",
+    "67_tGravityAcc-arCoeff()-X,2",
+    "68_tGravityAcc-arCoeff()-X,3",
+    "69_tGravityAcc-arCoeff()-X,4",
+    "70_tGravityAcc-arCoeff()-Y,1",
+    "71_tGravityAcc-arCoeff()-Y,2",
+    "72_tGravityAcc-arCoeff()-Y,3",
+    "73_tGravityAcc-arCoeff()-Y,4",
+    "74_tGravityAcc-arCoeff()-Z,1",
+    "75_tGravityAcc-arCoeff()-Z,2",
+    "76_tGravityAcc-arCoeff()-Z,3",
+    "77_tGravityAcc-arCoeff()-Z,4",
+    "78_tGravityAcc-correlation()-X,Y",
+    "79_tGravityAcc-correlation()-X,Z",
+    "80_tGravityAcc-correlation()-Y,Z",
+    "81_tBodyAccJerk-mean()-X",
+    "82_tBodyAccJerk-mean()-Y",
+    "83_tBodyAccJerk-mean()-Z",
+    "84_tBodyAccJerk-std()-X",
+    "85_tBodyAccJerk-std()-Y",
+    "86_tBodyAccJerk-std()-Z",
+    "87_tBodyAccJerk-mad()-X",
+    "88_tBodyAccJerk-mad()-Y",
+    "89_tBodyAccJerk-mad()-Z",
+    "90_tBodyAccJerk-max()-X",
+    "91_tBodyAccJerk-max()-Y",
+    "92_tBodyAccJerk-max()-Z",
+    "93_tBodyAccJerk-min()-X",
+    "94_tBodyAccJerk-min()-Y",
+    "95_tBodyAccJerk-min()-Z",
+    "96_tBodyAccJerk-sma()",
+    "97_tBodyAccJerk-energy()-X",
+    "98_tBodyAccJerk-energy()-Y",
+    "99_tBodyAccJerk-energy()-Z",
+    "100_tBodyAccJerk-iqr()-X",
+    "101_tBodyAccJerk-iqr()-Y",
+    "102_tBodyAccJerk-iqr()-Z",
+    "103_tBodyAccJerk-entropy()-X",
+    "104_tBodyAccJerk-entropy()-Y",
+    "105_tBodyAccJerk-entropy()-Z",
+    "106_tBodyAccJerk-arCoeff()-X,1",
+    "107_tBodyAccJerk-arCoeff()-X,2",
+    "108_tBodyAccJerk-arCoeff()-X,3",
+    "109_tBodyAccJerk-arCoeff()-X,4",
+    "110_tBodyAccJerk-arCoeff()-Y,1",
+    "111_tBodyAccJerk-arCoeff()-Y,2",
+    "112_tBodyAccJerk-arCoeff()-Y,3",
+    "113_tBodyAccJerk-arCoeff()-Y,4",
+    "114_tBodyAccJerk-arCoeff()-Z,1",
+    "115_tBodyAccJerk-arCoeff()-Z,2",
+    "116_tBodyAccJerk-arCoeff()-Z,3",
+    "117_tBodyAccJerk-arCoeff()-Z,4",
+    "118_tBodyAccJerk-correlation()-X,Y",
+    "119_tBodyAccJerk-correlation()-X,Z",
+    "120_tBodyAccJerk-correlation()-Y,Z",
+    "121_tBodyGyro-mean()-X",
+    "122_tBodyGyro-mean()-Y",
+    "123_tBodyGyro-mean()-Z",
+    "124_tBodyGyro-std()-X",
+    "125_tBodyGyro-std()-Y",
+    "126_tBodyGyro-std()-Z",
+    "127_tBodyGyro-mad()-X",
+    "128_tBodyGyro-mad()-Y",
+    "129_tBodyGyro-mad()-Z",
+    "130_tBodyGyro-max()-X",
+    "131_tBodyGyro-max()-Y",
+    "132_tBodyGyro-max()-Z",
+    "133_tBodyGyro-min()-X",
+    "134_tBodyGyro-min()-Y",
+    "135_tBodyGyro-min()-Z",
+    "136_tBodyGyro-sma()",
+    "137_tBodyGyro-energy()-X",
+    "138_tBodyGyro-energy()-Y",
+    "139_tBodyGyro-energy()-Z",
+    "140_tBodyGyro-iqr()-X",
+    "141_tBodyGyro-iqr()-Y",
+    "142_tBodyGyro-iqr()-Z",
+    "143_tBodyGyro-entropy()-X",
+    "144_tBodyGyro-entropy()-Y",
+    "145_tBodyGyro-entropy()-Z",
+    "146_tBodyGyro-arCoeff()-X,1",
+    "147_tBodyGyro-arCoeff()-X,2",
+    "148_tBodyGyro-arCoeff()-X,3",
+    "149_tBodyGyro-arCoeff()-X,4",
+    "150_tBodyGyro-arCoeff()-Y,1",
+    "151_tBodyGyro-arCoeff()-Y,2",
+    "152_tBodyGyro-arCoeff()-Y,3",
+    "153_tBodyGyro-arCoeff()-Y,4",
+    "154_tBodyGyro-arCoeff()-Z,1",
+    "155_tBodyGyro-arCoeff()-Z,2",
+    "156_tBodyGyro-arCoeff()-Z,3",
+    "157_tBodyGyro-arCoeff()-Z,4",
+    "158_tBodyGyro-correlation()-X,Y",
+    "159_tBodyGyro-correlation()-X,Z",
+    "160_tBodyGyro-correlation()-Y,Z",
+    "161_tBodyGyroJerk-mean()-X",
+    "162_tBodyGyroJerk-mean()-Y",
+    "163_tBodyGyroJerk-mean()-Z",
+    "164_tBodyGyroJerk-std()-X",
+    "165_tBodyGyroJerk-std()-Y",
+    "166_tBodyGyroJerk-std()-Z",
+    "167_tBodyGyroJerk-mad()-X",
+    "168_tBodyGyroJerk-mad()-Y",
+    "169_tBodyGyroJerk-mad()-Z",
+    "170_tBodyGyroJerk-max()-X",
+    "171_tBodyGyroJerk-max()-Y",
+    "172_tBodyGyroJerk-max()-Z",
+    "173_tBodyGyroJerk-min()-X",
+    "174_tBodyGyroJerk-min()-Y",
+    "175_tBodyGyroJerk-min()-Z",
+    "176_tBodyGyroJerk-sma()",
+    "177_tBodyGyroJerk-energy()-X",
+    "178_tBodyGyroJerk-energy()-Y",
+    "179_tBodyGyroJerk-energy()-Z",
+    "180_tBodyGyroJerk-iqr()-X",
+    "181_tBodyGyroJerk-iqr()-Y",
+    "182_tBodyGyroJerk-iqr()-Z",
+    "183_tBodyGyroJerk-entropy()-X",
+    "184_tBodyGyroJerk-entropy()-Y",
+    "185_tBodyGyroJerk-entropy()-Z",
+    "186_tBodyGyroJerk-arCoeff()-X,1",
+    "187_tBodyGyroJerk-arCoeff()-X,2",
+    "188_tBodyGyroJerk-arCoeff()-X,3",
+    "189_tBodyGyroJerk-arCoeff()-X,4",
+    "190_tBodyGyroJerk-arCoeff()-Y,1",
+    "191_tBodyGyroJerk-arCoeff()-Y,2",
+    "192_tBodyGyroJerk-arCoeff()-Y,3",
+    "193_tBodyGyroJerk-arCoeff()-Y,4",
+    "194_tBodyGyroJerk-arCoeff()-Z,1",
+    "195_tBodyGyroJerk-arCoeff()-Z,2",
+    "196_tBodyGyroJerk-arCoeff()-Z,3",
+    "197_tBodyGyroJerk-arCoeff()-Z,4",
+    "198_tBodyGyroJerk-correlation()-X,Y",
+    "199_tBodyGyroJerk-correlation()-X,Z",
+    "200_tBodyGyroJerk-correlation()-Y,Z",
+    "201_tBodyAccMag-mean()",
+    "202_tBodyAccMag-std()",
+    "203_tBodyAccMag-mad()",
+    "204_tBodyAccMag-max()",
+    "205_tBodyAccMag-min()",
+    "206_tBodyAccMag-sma()",
+    "207_tBodyAccMag-energy()",
+    "208_tBodyAccMag-iqr()",
+    "209_tBodyAccMag-entropy()",
+    "210_tBodyAccMag-arCoeff()1",
+    "211_tBodyAccMag-arCoeff()2",
+    "212_tBodyAccMag-arCoeff()3",
+    "213_tBodyAccMag-arCoeff()4",
+    "214_tGravityAccMag-mean()",
+    "215_tGravityAccMag-std()",
+    "216_tGravityAccMag-mad()",
+    "217_tGravityAccMag-max()",
+    "218_tGravityAccMag-min()",
+    "219_tGravityAccMag-sma()",
+    "220_tGravityAccMag-energy()",
+    "221_tGravityAccMag-iqr()",
+    "222_tGravityAccMag-entropy()",
+    "223_tGravityAccMag-arCoeff()1",
+    "224_tGravityAccMag-arCoeff()2",
+    "225_tGravityAccMag-arCoeff()3",
+    "226_tGravityAccMag-arCoeff()4",
+    "227_tBodyAccJerkMag-mean()",
+    "228_tBodyAccJerkMag-std()",
+    "229_tBodyAccJerkMag-mad()",
+    "230_tBodyAccJerkMag-max()",
+    "231_tBodyAccJerkMag-min()",
+    "232_tBodyAccJerkMag-sma()",
+    "233_tBodyAccJerkMag-energy()",
+    "234_tBodyAccJerkMag-iqr()",
+    "235_tBodyAccJerkMag-entropy()",
+    "236_tBodyAccJerkMag-arCoeff()1",
+    "237_tBodyAccJerkMag-arCoeff()2",
+    "238_tBodyAccJerkMag-arCoeff()3",
+    "239_tBodyAccJerkMag-arCoeff()4",
+    "240_tBodyGyroMag-mean()",
+    "241_tBodyGyroMag-std()",
+    "242_tBodyGyroMag-mad()",
+    "243_tBodyGyroMag-max()",
+    "244_tBodyGyroMag-min()",
+    "245_tBodyGyroMag-sma()",
+    "246_tBodyGyroMag-energy()",
+    "247_tBodyGyroMag-iqr()",
+    "248_tBodyGyroMag-entropy()",
+    "249_tBodyGyroMag-arCoeff()1",
+    "250_tBodyGyroMag-arCoeff()2",
+    "251_tBodyGyroMag-arCoeff()3",
+    "252_tBodyGyroMag-arCoeff()4",
+    "253_tBodyGyroJerkMag-mean()",
+    "254_tBodyGyroJerkMag-std()",
+    "255_tBodyGyroJerkMag-mad()",
+    "256_tBodyGyroJerkMag-max()",
+    "257_tBodyGyroJerkMag-min()",
+    "258_tBodyGyroJerkMag-sma()",
+    "259_tBodyGyroJerkMag-energy()",
+    "260_tBodyGyroJerkMag-iqr()",
+    "261_tBodyGyroJerkMag-entropy()",
+    "262_tBodyGyroJerkMag-arCoeff()1",
+    "263_tBodyGyroJerkMag-arCoeff()2",
+    "264_tBodyGyroJerkMag-arCoeff()3",
+    "265_tBodyGyroJerkMag-arCoeff()4",
+    "266_fBodyAcc-mean()-X",
+    "267_fBodyAcc-mean()-Y",
+    "268_fBodyAcc-mean()-Z",
+    "269_fBodyAcc-std()-X",
+    "270_fBodyAcc-std()-Y",
+    "271_fBodyAcc-std()-Z",
+    "272_fBodyAcc-mad()-X",
+    "273_fBodyAcc-mad()-Y",
+    "274_fBodyAcc-mad()-Z",
+    "275_fBodyAcc-max()-X",
+    "276_fBodyAcc-max()-Y",
+    "277_fBodyAcc-max()-Z",
+    "278_fBodyAcc-min()-X",
+    "279_fBodyAcc-min()-Y",
+    "280_fBodyAcc-min()-Z",
+    "281_fBodyAcc-sma()",
+    "282_fBodyAcc-energy()-X",
+    "283_fBodyAcc-energy()-Y",
+    "284_fBodyAcc-energy()-Z",
+    "285_fBodyAcc-iqr()-X",
+    "286_fBodyAcc-iqr()-Y",
+    "287_fBodyAcc-iqr()-Z",
+    "288_fBodyAcc-entropy()-X",
+    "289_fBodyAcc-entropy()-Y",
+    "290_fBodyAcc-entropy()-Z",
+    "291_fBodyAcc-maxInds-X",
+    "292_fBodyAcc-maxInds-Y",
+    "293_fBodyAcc-maxInds-Z",
+    "294_fBodyAcc-meanFreq()-X",
+    "295_fBodyAcc-meanFreq()-Y",
+    "296_fBodyAcc-meanFreq()-Z",
+    "297_fBodyAcc-skewness()-X",
+    "298_fBodyAcc-kurtosis()-X",
+    "299_fBodyAcc-skewness()-Y",
+    "300_fBodyAcc-kurtosis()-Y",
+    "301_fBodyAcc-skewness()-Z",
+    "302_fBodyAcc-kurtosis()-Z",
+    "303_fBodyAcc-bandsEnergy()-1,8",
+    "304_fBodyAcc-bandsEnergy()-9,16",
+    "305_fBodyAcc-bandsEnergy()-17,24",
+    "306_fBodyAcc-bandsEnergy()-25,32",
+    "307_fBodyAcc-bandsEnergy()-33,40",
+    "308_fBodyAcc-bandsEnergy()-41,48",
+    "309_fBodyAcc-bandsEnergy()-49,56",
+    "310_fBodyAcc-bandsEnergy()-57,64",
+    "311_fBodyAcc-bandsEnergy()-1,16",
+    "312_fBodyAcc-bandsEnergy()-17,32",
+    "313_fBodyAcc-bandsEnergy()-33,48",
+    "314_fBodyAcc-bandsEnergy()-49,64",
+    "315_fBodyAcc-bandsEnergy()-1,24",
+    "316_fBodyAcc-bandsEnergy()-25,48",
+    "317_fBodyAcc-bandsEnergy()-1,8",
+    "318_fBodyAcc-bandsEnergy()-9,16",
+    "319_fBodyAcc-bandsEnergy()-17,24",
+    "320_fBodyAcc-bandsEnergy()-25,32",
+    "321_fBodyAcc-bandsEnergy()-33,40",
+    "322_fBodyAcc-bandsEnergy()-41,48",
+    "323_fBodyAcc-bandsEnergy()-49,56",
+    "324_fBodyAcc-bandsEnergy()-57,64",
+    "325_fBodyAcc-bandsEnergy()-1,16",
+    "326_fBodyAcc-bandsEnergy()-17,32",
+    "327_fBodyAcc-bandsEnergy()-33,48",
+    "328_fBodyAcc-bandsEnergy()-49,64",
+    "329_fBodyAcc-bandsEnergy()-1,24",
+    "330_fBodyAcc-bandsEnergy()-25,48",
+    "331_fBodyAcc-bandsEnergy()-1,8",
+    "332_fBodyAcc-bandsEnergy()-9,16",
+    "333_fBodyAcc-bandsEnergy()-17,24",
+    "334_fBodyAcc-bandsEnergy()-25,32",
+    "335_fBodyAcc-bandsEnergy()-33,40",
+    "336_fBodyAcc-bandsEnergy()-41,48",
+    "337_fBodyAcc-bandsEnergy()-49,56",
+    "338_fBodyAcc-bandsEnergy()-57,64",
+    "339_fBodyAcc-bandsEnergy()-1,16",
+    "340_fBodyAcc-bandsEnergy()-17,32",
+    "341_fBodyAcc-bandsEnergy()-33,48",
+    "342_fBodyAcc-bandsEnergy()-49,64",
+    "343_fBodyAcc-bandsEnergy()-1,24",
+    "344_fBodyAcc-bandsEnergy()-25,48",
+    "345_fBodyAccJerk-mean()-X",
+    "346_fBodyAccJerk-mean()-Y",
+    "347_fBodyAccJerk-mean()-Z",
+    "348_fBodyAccJerk-std()-X",
+    "349_fBodyAccJerk-std()-Y",
+    "350_fBodyAccJerk-std()-Z",
+    "351_fBodyAccJerk-mad()-X",
+    "352_fBodyAccJerk-mad()-Y",
+    "353_fBodyAccJerk-mad()-Z",
+    "354_fBodyAccJerk-max()-X",
+    "355_fBodyAccJerk-max()-Y",
+    "356_fBodyAccJerk-max()-Z",
+    "357_fBodyAccJerk-min()-X",
+    "358_fBodyAccJerk-min()-Y",
+    "359_fBodyAccJerk-min()-Z",
+    "360_fBodyAccJerk-sma()",
+    "361_fBodyAccJerk-energy()-X",
+    "362_fBodyAccJerk-energy()-Y",
+    "363_fBodyAccJerk-energy()-Z",
+    "364_fBodyAccJerk-iqr()-X",
+    "365_fBodyAccJerk-iqr()-Y",
+    "366_fBodyAccJerk-iqr()-Z",
+    "367_fBodyAccJerk-entropy()-X",
+    "368_fBodyAccJerk-entropy()-Y",
+    "369_fBodyAccJerk-entropy()-Z",
+    "370_fBodyAccJerk-maxInds-X",
+    "371_fBodyAccJerk-maxInds-Y",
+    "372_fBodyAccJerk-maxInds-Z",
+    "373_fBodyAccJerk-meanFreq()-X",
+    "374_fBodyAccJerk-meanFreq()-Y",
+    "375_fBodyAccJerk-meanFreq()-Z",
+    "376_fBodyAccJerk-skewness()-X",
+    "377_fBodyAccJerk-kurtosis()-X",
+    "378_fBodyAccJerk-skewness()-Y",
+    "379_fBodyAccJerk-kurtosis()-Y",
+    "380_fBodyAccJerk-skewness()-Z",
+    "381_fBodyAccJerk-kurtosis()-Z",
+    "382_fBodyAccJerk-bandsEnergy()-1,8",
+    "383_fBodyAccJerk-bandsEnergy()-9,16",
+    "384_fBodyAccJerk-bandsEnergy()-17,24",
+    "385_fBodyAccJerk-bandsEnergy()-25,32",
+    "386_fBodyAccJerk-bandsEnergy()-33,40",
+    "387_fBodyAccJerk-bandsEnergy()-41,48",
+    "388_fBodyAccJerk-bandsEnergy()-49,56",
+    "389_fBodyAccJerk-bandsEnergy()-57,64",
+    "390_fBodyAccJerk-bandsEnergy()-1,16",
+    "391_fBodyAccJerk-bandsEnergy()-17,32",
+    "392_fBodyAccJerk-bandsEnergy()-33,48",
+    "393_fBodyAccJerk-bandsEnergy()-49,64",
+    "394_fBodyAccJerk-bandsEnergy()-1,24",
+    "395_fBodyAccJerk-bandsEnergy()-25,48",
+    "396_fBodyAccJerk-bandsEnergy()-1,8",
+    "397_fBodyAccJerk-bandsEnergy()-9,16",
+    "398_fBodyAccJerk-bandsEnergy()-17,24",
+    "399_fBodyAccJerk-bandsEnergy()-25,32",
+    "400_fBodyAccJerk-bandsEnergy()-33,40",
+    "401_fBodyAccJerk-bandsEnergy()-41,48",
+    "402_fBodyAccJerk-bandsEnergy()-49,56",
+    "403_fBodyAccJerk-bandsEnergy()-57,64",
+    "404_fBodyAccJerk-bandsEnergy()-1,16",
+    "405_fBodyAccJerk-bandsEnergy()-17,32",
+    "406_fBodyAccJerk-bandsEnergy()-33,48",
+    "407_fBodyAccJerk-bandsEnergy()-49,64",
+    "408_fBodyAccJerk-bandsEnergy()-1,24",
+    "409_fBodyAccJerk-bandsEnergy()-25,48",
+    "410_fBodyAccJerk-bandsEnergy()-1,8",
+    "411_fBodyAccJerk-bandsEnergy()-9,16",
+    "412_fBodyAccJerk-bandsEnergy()-17,24",
+    "413_fBodyAccJerk-bandsEnergy()-25,32",
+    "414_fBodyAccJerk-bandsEnergy()-33,40",
+    "415_fBodyAccJerk-bandsEnergy()-41,48",
+    "416_fBodyAccJerk-bandsEnergy()-49,56",
+    "417_fBodyAccJerk-bandsEnergy()-57,64",
+    "418_fBodyAccJerk-bandsEnergy()-1,16",
+    "419_fBodyAccJerk-bandsEnergy()-17,32",
+    "420_fBodyAccJerk-bandsEnergy()-33,48",
+    "421_fBodyAccJerk-bandsEnergy()-49,64",
+    "422_fBodyAccJerk-bandsEnergy()-1,24",
+    "423_fBodyAccJerk-bandsEnergy()-25,48",
+    "424_fBodyGyro-mean()-X",
+    "425_fBodyGyro-mean()-Y",
+    "426_fBodyGyro-mean()-Z",
+    "427_fBodyGyro-std()-X",
+    "428_fBodyGyro-std()-Y",
+    "429_fBodyGyro-std()-Z",
+    "430_fBodyGyro-mad()-X",
+    "431_fBodyGyro-mad()-Y",
+    "432_fBodyGyro-mad()-Z",
+    "433_fBodyGyro-max()-X",
+    "434_fBodyGyro-max()-Y",
+    "435_fBodyGyro-max()-Z",
+    "436_fBodyGyro-min()-X",
+    "437_fBodyGyro-min()-Y",
+    "438_fBodyGyro-min()-Z",
+    "439_fBodyGyro-sma()",
+    "440_fBodyGyro-energy()-X",
+    "441_fBodyGyro-energy()-Y",
+    "442_fBodyGyro-energy()-Z",
+    "443_fBodyGyro-iqr()-X",
+    "444_fBodyGyro-iqr()-Y",
+    "445_fBodyGyro-iqr()-Z",
+    "446_fBodyGyro-entropy()-X",
+    "447_fBodyGyro-entropy()-Y",
+    "448_fBodyGyro-entropy()-Z",
+    "449_fBodyGyro-maxInds-X",
+    "450_fBodyGyro-maxInds-Y",
+    "451_fBodyGyro-maxInds-Z",
+    "452_fBodyGyro-meanFreq()-X",
+    "453_fBodyGyro-meanFreq()-Y",
+    "454_fBodyGyro-meanFreq()-Z",
+    "455_fBodyGyro-skewness()-X",
+    "456_fBodyGyro-kurtosis()-X",
+    "457_fBodyGyro-skewness()-Y",
+    "458_fBodyGyro-kurtosis()-Y",
+    "459_fBodyGyro-skewness()-Z",
+    "460_fBodyGyro-kurtosis()-Z",
+    "461_fBodyGyro-bandsEnergy()-1,8",
+    "462_fBodyGyro-bandsEnergy()-9,16",
+    "463_fBodyGyro-bandsEnergy()-17,24",
+    "464_fBodyGyro-bandsEnergy()-25,32",
+    "465_fBodyGyro-bandsEnergy()-33,40",
+    "466_fBodyGyro-bandsEnergy()-41,48",
+    "467_fBodyGyro-bandsEnergy()-49,56",
+    "468_fBodyGyro-bandsEnergy()-57,64",
+    "469_fBodyGyro-bandsEnergy()-1,16",
+    "470_fBodyGyro-bandsEnergy()-17,32",
+    "471_fBodyGyro-bandsEnergy()-33,48",
+    "472_fBodyGyro-bandsEnergy()-49,64",
+    "473_fBodyGyro-bandsEnergy()-1,24",
+    "474_fBodyGyro-bandsEnergy()-25,48",
+    "475_fBodyGyro-bandsEnergy()-1,8",
+    "476_fBodyGyro-bandsEnergy()-9,16",
+    "477_fBodyGyro-bandsEnergy()-17,24",
+    "478_fBodyGyro-bandsEnergy()-25,32",
+    "479_fBodyGyro-bandsEnergy()-33,40",
+    "480_fBodyGyro-bandsEnergy()-41,48",
+    "481_fBodyGyro-bandsEnergy()-49,56",
+    "482_fBodyGyro-bandsEnergy()-57,64",
+    "483_fBodyGyro-bandsEnergy()-1,16",
+    "484_fBodyGyro-bandsEnergy()-17,32",
+    "485_fBodyGyro-bandsEnergy()-33,48",
+    "486_fBodyGyro-bandsEnergy()-49,64",
+    "487_fBodyGyro-bandsEnergy()-1,24",
+    "488_fBodyGyro-bandsEnergy()-25,48",
+    "489_fBodyGyro-bandsEnergy()-1,8",
+    "490_fBodyGyro-bandsEnergy()-9,16",
+    "491_fBodyGyro-bandsEnergy()-17,24",
+    "492_fBodyGyro-bandsEnergy()-25,32",
+    "493_fBodyGyro-bandsEnergy()-33,40",
+    "494_fBodyGyro-bandsEnergy()-41,48",
+    "495_fBodyGyro-bandsEnergy()-49,56",
+    "496_fBodyGyro-bandsEnergy()-57,64",
+    "497_fBodyGyro-bandsEnergy()-1,16",
+    "498_fBodyGyro-bandsEnergy()-17,32",
+    "499_fBodyGyro-bandsEnergy()-33,48",
+    "500_fBodyGyro-bandsEnergy()-49,64",
+    "501_fBodyGyro-bandsEnergy()-1,24",
+    "502_fBodyGyro-bandsEnergy()-25,48",
+    "503_fBodyAccMag-mean()",
+    "504_fBodyAccMag-std()",
+    "505_fBodyAccMag-mad()",
+    "506_fBodyAccMag-max()",
+    "507_fBodyAccMag-min()",
+    "508_fBodyAccMag-sma()",
+    "509_fBodyAccMag-energy()",
+    "510_fBodyAccMag-iqr()",
+    "511_fBodyAccMag-entropy()",
+    "512_fBodyAccMag-maxInds",
+    "513_fBodyAccMag-meanFreq()",
+    "514_fBodyAccMag-skewness()",
+    "515_fBodyAccMag-kurtosis()",
+    "516_fBodyBodyAccJerkMag-mean()",
+    "517_fBodyBodyAccJerkMag-std()",
+    "518_fBodyBodyAccJerkMag-mad()",
+    "519_fBodyBodyAccJerkMag-max()",
+    "520_fBodyBodyAccJerkMag-min()",
+    "521_fBodyBodyAccJerkMag-sma()",
+    "522_fBodyBodyAccJerkMag-energy()",
+    "523_fBodyBodyAccJerkMag-iqr()",
+    "524_fBodyBodyAccJerkMag-entropy()",
+    "525_fBodyBodyAccJerkMag-maxInds",
+    "526_fBodyBodyAccJerkMag-meanFreq()",
+    "527_fBodyBodyAccJerkMag-skewness()",
+    "528_fBodyBodyAccJerkMag-kurtosis()",
+    "529_fBodyBodyGyroMag-mean()",
+    "530_fBodyBodyGyroMag-std()",
+    "531_fBodyBodyGyroMag-mad()",
+    "532_fBodyBodyGyroMag-max()",
+    "533_fBodyBodyGyroMag-min()",
+    "534_fBodyBodyGyroMag-sma()",
+    "535_fBodyBodyGyroMag-energy()",
+    "536_fBodyBodyGyroMag-iqr()",
+    "537_fBodyBodyGyroMag-entropy()",
+    "538_fBodyBodyGyroMag-maxInds",
+    "539_fBodyBodyGyroMag-meanFreq()",
+    "540_fBodyBodyGyroMag-skewness()",
+    "541_fBodyBodyGyroMag-kurtosis()",
+    "542_fBodyBodyGyroJerkMag-mean()",
+    "543_fBodyBodyGyroJerkMag-std()",
+    "544_fBodyBodyGyroJerkMag-mad()",
+    "545_fBodyBodyGyroJerkMag-max()",
+    "546_fBodyBodyGyroJerkMag-min()",
+    "547_fBodyBodyGyroJerkMag-sma()",
+    "548_fBodyBodyGyroJerkMag-energy()",
+    "549_fBodyBodyGyroJerkMag-iqr()",
+    "550_fBodyBodyGyroJerkMag-entropy()",
+    "551_fBodyBodyGyroJerkMag-maxInds",
+    "552_fBodyBodyGyroJerkMag-meanFreq()",
+    "553_fBodyBodyGyroJerkMag-skewness()",
+    "554_fBodyBodyGyroJerkMag-kurtosis()",
+    "555_angle(tBodyAccMean,gravity)",
+    "556_angle(tBodyAccJerkMean),gravityMean)",
+    "557_angle(tBodyGyroMean,gravityMean)",
+    "558_angle(tBodyGyroJerkMean,gravityMean)",
+    "559_angle(X,gravityMean)",
+    "560_angle(Y,gravityMean)",
+    "561_angle(Z,gravityMean)"
+  ],
+  "transformations": [
+    {
+      "feature": "1_tBodyAcc-mean()-X",
+      "kind": "numeric",
+      "imputation_median": 0.277193355,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "2_tBodyAcc-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.0172191435,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "3_tBodyAcc-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.10867625,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "4_tBodyAcc-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.946196395,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "5_tBodyAcc-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.85189664,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "6_tBodyAcc-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.859364595,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "7_tBodyAcc-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9507091400000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "8_tBodyAcc-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.857328375,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "9_tBodyAcc-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.85714289,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "10_tBodyAcc-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.8816373049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "11_tBodyAcc-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.47967741,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "12_tBodyAcc-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.73651557,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "13_tBodyAcc-min()-X",
+      "kind": "numeric",
+      "imputation_median": 0.792060065,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "14_tBodyAcc-min()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.627736525,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "15_tBodyAcc-min()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.77805941,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "16_tBodyAcc-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.8854609449999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "17_tBodyAcc-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9980462299999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "18_tBodyAcc-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.99406503,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "19_tBodyAcc-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9855456300000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "20_tBodyAcc-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.95785936,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "21_tBodyAcc-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.896093265,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "22_tBodyAcc-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.8645150500000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "23_tBodyAcc-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.0733689755,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "24_tBodyAcc-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.136792775,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "25_tBodyAcc-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.14888868,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "26_tBodyAcc-arCoeff()-X,1",
+      "kind": "numeric",
+      "imputation_median": -0.12939256999999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "27_tBodyAcc-arCoeff()-X,2",
+      "kind": "numeric",
+      "imputation_median": 0.0700729385,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "28_tBodyAcc-arCoeff()-X,3",
+      "kind": "numeric",
+      "imputation_median": -0.019000880999999997,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "29_tBodyAcc-arCoeff()-X,4",
+      "kind": "numeric",
+      "imputation_median": 0.13414859499999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "30_tBodyAcc-arCoeff()-Y,1",
+      "kind": "numeric",
+      "imputation_median": -0.0407103875,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "31_tBodyAcc-arCoeff()-Y,2",
+      "kind": "numeric",
+      "imputation_median": 0.011747977,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "32_tBodyAcc-arCoeff()-Y,3",
+      "kind": "numeric",
+      "imputation_median": 0.16844409500000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "33_tBodyAcc-arCoeff()-Y,4",
+      "kind": "numeric",
+      "imputation_median": -0.022447589,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "34_tBodyAcc-arCoeff()-Z,1",
+      "kind": "numeric",
+      "imputation_median": 0.029043759,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "35_tBodyAcc-arCoeff()-Z,2",
+      "kind": "numeric",
+      "imputation_median": 0.00326577075,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "36_tBodyAcc-arCoeff()-Z,3",
+      "kind": "numeric",
+      "imputation_median": 0.0494318595,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "37_tBodyAcc-arCoeff()-Z,4",
+      "kind": "numeric",
+      "imputation_median": -0.081940368,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "38_tBodyAcc-correlation()-X,Y",
+      "kind": "numeric",
+      "imputation_median": -0.16372775,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "39_tBodyAcc-correlation()-X,Z",
+      "kind": "numeric",
+      "imputation_median": -0.18967268999999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "40_tBodyAcc-correlation()-Y,Z",
+      "kind": "numeric",
+      "imputation_median": 0.147481965,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "41_tGravityAcc-mean()-X",
+      "kind": "numeric",
+      "imputation_median": 0.91951253,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "42_tGravityAcc-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.143563995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "43_tGravityAcc-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.026410146000000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "44_tGravityAcc-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.98190797,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "45_tGravityAcc-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.97630726,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "46_tGravityAcc-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.966165855,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "47_tGravityAcc-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.982637585,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "48_tGravityAcc-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.97725936,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "49_tGravityAcc-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.967313545,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "50_tGravityAcc-max()-X",
+      "kind": "numeric",
+      "imputation_median": 0.85733485,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "51_tGravityAcc-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.151599465,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "52_tGravityAcc-max()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.036811323,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "53_tGravityAcc-min()-X",
+      "kind": "numeric",
+      "imputation_median": 0.92669263,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "54_tGravityAcc-min()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.12927891,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "55_tGravityAcc-min()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.0127206875,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "56_tGravityAcc-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.10893644,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "57_tGravityAcc-energy()-X",
+      "kind": "numeric",
+      "imputation_median": 0.785488915,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "58_tGravityAcc-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.91006017,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "59_tGravityAcc-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.942191675,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "60_tGravityAcc-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9846790400000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "61_tGravityAcc-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.98011961,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "62_tGravityAcc-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.97115024,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "63_tGravityAcc-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.744939785,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "64_tGravityAcc-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -1.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "65_tGravityAcc-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.86991928,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "66_tGravityAcc-arCoeff()-X,1",
+      "kind": "numeric",
+      "imputation_median": -0.521547505,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "67_tGravityAcc-arCoeff()-X,2",
+      "kind": "numeric",
+      "imputation_median": 0.56511337,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "68_tGravityAcc-arCoeff()-X,3",
+      "kind": "numeric",
+      "imputation_median": -0.6091426,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "69_tGravityAcc-arCoeff()-X,4",
+      "kind": "numeric",
+      "imputation_median": 0.65228723,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "70_tGravityAcc-arCoeff()-Y,1",
+      "kind": "numeric",
+      "imputation_median": -0.34235129,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "71_tGravityAcc-arCoeff()-Y,2",
+      "kind": "numeric",
+      "imputation_median": 0.327327795,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "72_tGravityAcc-arCoeff()-Y,3",
+      "kind": "numeric",
+      "imputation_median": -0.360195245,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "73_tGravityAcc-arCoeff()-Y,4",
+      "kind": "numeric",
+      "imputation_median": 0.419605705,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "74_tGravityAcc-arCoeff()-Z,1",
+      "kind": "numeric",
+      "imputation_median": -0.42957458,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "75_tGravityAcc-arCoeff()-Z,2",
+      "kind": "numeric",
+      "imputation_median": 0.4526727,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "76_tGravityAcc-arCoeff()-Z,3",
+      "kind": "numeric",
+      "imputation_median": -0.47965776000000004,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "77_tGravityAcc-arCoeff()-Z,4",
+      "kind": "numeric",
+      "imputation_median": 0.50437557,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "78_tGravityAcc-correlation()-X,Y",
+      "kind": "numeric",
+      "imputation_median": 0.393030655,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "79_tGravityAcc-correlation()-X,Z",
+      "kind": "numeric",
+      "imputation_median": -0.21693637,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "80_tGravityAcc-correlation()-Y,Z",
+      "kind": "numeric",
+      "imputation_median": 0.185180445,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "81_tBodyAccJerk-mean()-X",
+      "kind": "numeric",
+      "imputation_median": 0.0759870325,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "82_tBodyAccJerk-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.0107490625,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "83_tBodyAccJerk-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.0011386174500000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "84_tBodyAccJerk-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9586591250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "85_tBodyAccJerk-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9315799499999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "86_tBodyAccJerk-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.95885228,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "87_tBodyAccJerk-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.963264835,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "88_tBodyAccJerk-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9351613999999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "89_tBodyAccJerk-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9588611499999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "90_tBodyAccJerk-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9537638749999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "91_tBodyAccJerk-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9460657800000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "92_tBodyAccJerk-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.96015792,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "93_tBodyAccJerk-min()-X",
+      "kind": "numeric",
+      "imputation_median": 0.9456339300000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "94_tBodyAccJerk-min()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.940797085,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "95_tBodyAccJerk-min()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.94748983,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "96_tBodyAccJerk-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.953247755,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "97_tBodyAccJerk-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9988536,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "98_tBodyAccJerk-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.99697823,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "99_tBodyAccJerk-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.99854126,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "100_tBodyAccJerk-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.96733729,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "101_tBodyAccJerk-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.947832215,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "102_tBodyAccJerk-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9620173,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "103_tBodyAccJerk-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.38600398999999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "104_tBodyAccJerk-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.31909498000000003,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "105_tBodyAccJerk-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.426417405,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "106_tBodyAccJerk-arCoeff()-X,1",
+      "kind": "numeric",
+      "imputation_median": -0.11206709000000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "107_tBodyAccJerk-arCoeff()-X,2",
+      "kind": "numeric",
+      "imputation_median": 0.164998515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "108_tBodyAccJerk-arCoeff()-X,3",
+      "kind": "numeric",
+      "imputation_median": 0.073350577,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "109_tBodyAccJerk-arCoeff()-X,4",
+      "kind": "numeric",
+      "imputation_median": 0.12813225,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "110_tBodyAccJerk-arCoeff()-Y,1",
+      "kind": "numeric",
+      "imputation_median": -0.0815324665,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "111_tBodyAccJerk-arCoeff()-Y,2",
+      "kind": "numeric",
+      "imputation_median": 0.0609895725,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "112_tBodyAccJerk-arCoeff()-Y,3",
+      "kind": "numeric",
+      "imputation_median": 0.184866515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "113_tBodyAccJerk-arCoeff()-Y,4",
+      "kind": "numeric",
+      "imputation_median": 0.32744050999999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "114_tBodyAccJerk-arCoeff()-Z,1",
+      "kind": "numeric",
+      "imputation_median": -0.00751085405,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "115_tBodyAccJerk-arCoeff()-Z,2",
+      "kind": "numeric",
+      "imputation_median": 0.0832579235,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "116_tBodyAccJerk-arCoeff()-Z,3",
+      "kind": "numeric",
+      "imputation_median": 0.0117838275,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "117_tBodyAccJerk-arCoeff()-Z,4",
+      "kind": "numeric",
+      "imputation_median": 0.15394407,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "118_tBodyAccJerk-correlation()-X,Y",
+      "kind": "numeric",
+      "imputation_median": -0.144727625,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "119_tBodyAccJerk-correlation()-X,Z",
+      "kind": "numeric",
+      "imputation_median": 0.017323769,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "120_tBodyAccJerk-correlation()-Y,Z",
+      "kind": "numeric",
+      "imputation_median": 0.0798785055,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "121_tBodyGyro-mean()-X",
+      "kind": "numeric",
+      "imputation_median": -0.027677043999999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "122_tBodyGyro-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.0747781815,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "123_tBodyGyro-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.086113995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "124_tBodyGyro-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.911507735,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "125_tBodyGyro-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.917538875,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "126_tBodyGyro-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.890101005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "127_tBodyGyro-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.91759021,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "128_tBodyGyro-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.92454568,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "129_tBodyGyro-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.89695008,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "130_tBodyGyro-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.80427399,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "131_tBodyGyro-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.8961100049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "132_tBodyGyro-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.65561596,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "133_tBodyGyro-min()-X",
+      "kind": "numeric",
+      "imputation_median": 0.77783909,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "134_tBodyGyro-min()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.85723436,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "135_tBodyGyro-min()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.74873778,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "136_tBodyGyro-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.8318884,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "137_tBodyGyro-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.992361815,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "138_tBodyGyro-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.993381615,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "139_tBodyGyro-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9842802150000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "140_tBodyGyro-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.92935319,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "141_tBodyGyro-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.935643695,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "142_tBodyGyro-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.917498385,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "143_tBodyGyro-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.18124572,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "144_tBodyGyro-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.084202552,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "145_tBodyGyro-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.0113082575,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "146_tBodyGyro-arCoeff()-X,1",
+      "kind": "numeric",
+      "imputation_median": -0.237478085,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "147_tBodyGyro-arCoeff()-X,2",
+      "kind": "numeric",
+      "imputation_median": 0.13253091,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "148_tBodyGyro-arCoeff()-X,3",
+      "kind": "numeric",
+      "imputation_median": 0.15452851499999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "149_tBodyGyro-arCoeff()-X,4",
+      "kind": "numeric",
+      "imputation_median": -0.0827295885,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "150_tBodyGyro-arCoeff()-Y,1",
+      "kind": "numeric",
+      "imputation_median": -0.20751367999999998,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "151_tBodyGyro-arCoeff()-Y,2",
+      "kind": "numeric",
+      "imputation_median": 0.159567505,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "152_tBodyGyro-arCoeff()-Y,3",
+      "kind": "numeric",
+      "imputation_median": -0.031185123500000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "153_tBodyGyro-arCoeff()-Y,4",
+      "kind": "numeric",
+      "imputation_median": 0.14060683000000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "154_tBodyGyro-arCoeff()-Z,1",
+      "kind": "numeric",
+      "imputation_median": -0.10508769500000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "155_tBodyGyro-arCoeff()-Z,2",
+      "kind": "numeric",
+      "imputation_median": 0.06243913400000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "156_tBodyGyro-arCoeff()-Z,3",
+      "kind": "numeric",
+      "imputation_median": 0.015518366500000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "157_tBodyGyro-arCoeff()-Z,4",
+      "kind": "numeric",
+      "imputation_median": 0.14692726,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "158_tBodyGyro-correlation()-X,Y",
+      "kind": "numeric",
+      "imputation_median": -0.19033424,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "159_tBodyGyro-correlation()-X,Z",
+      "kind": "numeric",
+      "imputation_median": -0.022050707,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "160_tBodyGyro-correlation()-Y,Z",
+      "kind": "numeric",
+      "imputation_median": -0.113191315,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "161_tBodyGyroJerk-mean()-X",
+      "kind": "numeric",
+      "imputation_median": -0.09830670899999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "162_tBodyGyroJerk-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.0406242075,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "163_tBodyGyroJerk-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.0545842825,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "164_tBodyGyroJerk-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.943215975,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "165_tBodyGyroJerk-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.95965574,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "166_tBodyGyroJerk-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.956112115,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "167_tBodyGyroJerk-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9502683249999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "168_tBodyGyroJerk-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.965817185,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "169_tBodyGyroJerk-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.962290475,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "170_tBodyGyroJerk-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.93603194,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "171_tBodyGyroJerk-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9579675,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "172_tBodyGyroJerk-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9451075,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "173_tBodyGyroJerk-min()-X",
+      "kind": "numeric",
+      "imputation_median": 0.94200615,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "174_tBodyGyroJerk-min()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.9639063750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "175_tBodyGyroJerk-min()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.96088516,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "176_tBodyGyroJerk-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.96203496,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "177_tBodyGyroJerk-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.998161685,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "178_tBodyGyroJerk-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.999087245,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "179_tBodyGyroJerk-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.99878763,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "180_tBodyGyroJerk-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.95851972,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "181_tBodyGyroJerk-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.97285019,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "182_tBodyGyroJerk-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9713104450000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "183_tBodyGyroJerk-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.081857507,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "184_tBodyGyroJerk-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.041826783500000006,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "185_tBodyGyroJerk-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.17402663499999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "186_tBodyGyroJerk-arCoeff()-X,1",
+      "kind": "numeric",
+      "imputation_median": -0.086203213,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "187_tBodyGyroJerk-arCoeff()-X,2",
+      "kind": "numeric",
+      "imputation_median": 0.032013647,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "188_tBodyGyroJerk-arCoeff()-X,3",
+      "kind": "numeric",
+      "imputation_median": 0.166254905,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "189_tBodyGyroJerk-arCoeff()-X,4",
+      "kind": "numeric",
+      "imputation_median": 0.18031871,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "190_tBodyGyroJerk-arCoeff()-Y,1",
+      "kind": "numeric",
+      "imputation_median": -0.165904835,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "191_tBodyGyroJerk-arCoeff()-Y,2",
+      "kind": "numeric",
+      "imputation_median": 0.195521205,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "192_tBodyGyroJerk-arCoeff()-Y,3",
+      "kind": "numeric",
+      "imputation_median": 0.09355808700000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "193_tBodyGyroJerk-arCoeff()-Y,4",
+      "kind": "numeric",
+      "imputation_median": 0.0825713,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "194_tBodyGyroJerk-arCoeff()-Z,1",
+      "kind": "numeric",
+      "imputation_median": -0.061412627,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "195_tBodyGyroJerk-arCoeff()-Z,2",
+      "kind": "numeric",
+      "imputation_median": 0.038040196,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "196_tBodyGyroJerk-arCoeff()-Z,3",
+      "kind": "numeric",
+      "imputation_median": 0.09657141999999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "197_tBodyGyroJerk-arCoeff()-Z,4",
+      "kind": "numeric",
+      "imputation_median": 0.045867728499999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "198_tBodyGyroJerk-correlation()-X,Y",
+      "kind": "numeric",
+      "imputation_median": 0.0377745585,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "199_tBodyGyroJerk-correlation()-X,Z",
+      "kind": "numeric",
+      "imputation_median": 0.047809113,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "200_tBodyGyroJerk-correlation()-Y,Z",
+      "kind": "numeric",
+      "imputation_median": -0.13054712499999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "201_tBodyAccMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.883370955,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "202_tBodyAccMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.853936515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "203_tBodyAccMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.86967286,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "204_tBodyAccMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.8629036750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "205_tBodyAccMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.96851279,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "206_tBodyAccMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.883370955,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "207_tBodyAccMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.989906235,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "208_tBodyAccMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.888445805,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "209_tBodyAccMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": 0.1435659,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "210_tBodyAccMag-arCoeff()1",
+      "kind": "numeric",
+      "imputation_median": -0.076562193,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "211_tBodyAccMag-arCoeff()2",
+      "kind": "numeric",
+      "imputation_median": 0.018165052,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "212_tBodyAccMag-arCoeff()3",
+      "kind": "numeric",
+      "imputation_median": 0.06945813149999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "213_tBodyAccMag-arCoeff()4",
+      "kind": "numeric",
+      "imputation_median": -0.058169692499999995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "214_tGravityAccMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.883370955,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "215_tGravityAccMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.853936515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "216_tGravityAccMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.86967286,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "217_tGravityAccMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.8629036750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "218_tGravityAccMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.96851279,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "219_tGravityAccMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.883370955,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "220_tGravityAccMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.989906235,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "221_tGravityAccMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.888445805,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "222_tGravityAccMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": 0.1435659,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "223_tGravityAccMag-arCoeff()1",
+      "kind": "numeric",
+      "imputation_median": -0.076562193,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "224_tGravityAccMag-arCoeff()2",
+      "kind": "numeric",
+      "imputation_median": 0.018165052,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "225_tGravityAccMag-arCoeff()3",
+      "kind": "numeric",
+      "imputation_median": 0.06945813149999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "226_tGravityAccMag-arCoeff()4",
+      "kind": "numeric",
+      "imputation_median": -0.058169692499999995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "227_tBodyAccJerkMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.953692005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "228_tBodyAccJerkMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.9394244599999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "229_tBodyAccJerkMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.94606123,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "230_tBodyAccJerkMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.93556474,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "231_tBodyAccJerkMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.9642464550000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "232_tBodyAccJerkMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.953692005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "233_tBodyAccJerkMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.9979639849999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "234_tBodyAccJerkMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.96016919,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "235_tBodyAccJerkMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": -0.355730315,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "236_tBodyAccJerkMag-arCoeff()1",
+      "kind": "numeric",
+      "imputation_median": 0.091772568,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "237_tBodyAccJerkMag-arCoeff()2",
+      "kind": "numeric",
+      "imputation_median": -0.0574429145,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "238_tBodyAccJerkMag-arCoeff()3",
+      "kind": "numeric",
+      "imputation_median": -0.08724677,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "239_tBodyAccJerkMag-arCoeff()4",
+      "kind": "numeric",
+      "imputation_median": -0.051537087999999995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "240_tBodyGyroMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.83452605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "241_tBodyGyroMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.8374716550000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "242_tBodyGyroMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.8189689250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "243_tBodyGyroMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.860467985,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "244_tBodyGyroMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.899416515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "245_tBodyGyroMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.83452605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "246_tBodyGyroMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.98352409,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "247_tBodyGyroMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.829612965,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "248_tBodyGyroMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": 0.25919062,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "249_tBodyGyroMag-arCoeff()1",
+      "kind": "numeric",
+      "imputation_median": -0.0359516825,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "250_tBodyGyroMag-arCoeff()2",
+      "kind": "numeric",
+      "imputation_median": -0.075826141,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "251_tBodyGyroMag-arCoeff()3",
+      "kind": "numeric",
+      "imputation_median": 0.115127825,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "252_tBodyGyroMag-arCoeff()4",
+      "kind": "numeric",
+      "imputation_median": -0.06100425,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "253_tBodyGyroJerkMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.960903175,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "254_tBodyGyroJerkMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.947573415,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "255_tBodyGyroJerkMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.95496811,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "256_tBodyGyroJerkMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.9486260049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "257_tBodyGyroJerkMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.97395912,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "258_tBodyGyroJerkMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.960903175,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "259_tBodyGyroJerkMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.99885608,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "260_tBodyGyroJerkMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.96281247,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "261_tBodyGyroJerkMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": 0.035807553500000006,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "262_tBodyGyroJerkMag-arCoeff()1",
+      "kind": "numeric",
+      "imputation_median": 0.29469627,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "263_tBodyGyroJerkMag-arCoeff()2",
+      "kind": "numeric",
+      "imputation_median": -0.230445395,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "264_tBodyGyroJerkMag-arCoeff()3",
+      "kind": "numeric",
+      "imputation_median": -0.047446786500000004,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "265_tBodyGyroJerkMag-arCoeff()4",
+      "kind": "numeric",
+      "imputation_median": -0.128805665,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "266_fBodyAcc-mean()-X",
+      "kind": "numeric",
+      "imputation_median": -0.949949135,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "267_fBodyAcc-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.87699733,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "268_fBodyAcc-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.90012448,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "269_fBodyAcc-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9434748049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "270_fBodyAcc-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.85000314,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "271_fBodyAcc-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.8491397,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "272_fBodyAcc-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.949085375,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "273_fBodyAcc-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.87199476,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "274_fBodyAcc-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.88452211,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "275_fBodyAcc-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.945497995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "276_fBodyAcc-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.872469575,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "277_fBodyAcc-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.82822297,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "278_fBodyAcc-min()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9777458,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "279_fBodyAcc-min()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.969951395,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "280_fBodyAcc-min()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.975130575,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "281_fBodyAcc-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.905546815,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "282_fBodyAcc-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9983251449999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "283_fBodyAcc-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.987654415,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "284_fBodyAcc-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.98794557,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "285_fBodyAcc-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.95173708,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "286_fBodyAcc-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.933188215,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "287_fBodyAcc-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9430209,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "288_fBodyAcc-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.52805833,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "289_fBodyAcc-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.40487816,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "290_fBodyAcc-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.41342598,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "291_fBodyAcc-maxInds-X",
+      "kind": "numeric",
+      "imputation_median": -0.80645161,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "292_fBodyAcc-maxInds-Y",
+      "kind": "numeric",
+      "imputation_median": -0.8,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "293_fBodyAcc-maxInds-Z",
+      "kind": "numeric",
+      "imputation_median": -0.92307692,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "294_fBodyAcc-meanFreq()-X",
+      "kind": "numeric",
+      "imputation_median": -0.243307905,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "295_fBodyAcc-meanFreq()-Y",
+      "kind": "numeric",
+      "imputation_median": 0.00170877675,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "296_fBodyAcc-meanFreq()-Z",
+      "kind": "numeric",
+      "imputation_median": 0.062076414999999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "297_fBodyAcc-skewness()-X",
+      "kind": "numeric",
+      "imputation_median": -0.16327106,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "298_fBodyAcc-kurtosis()-X",
+      "kind": "numeric",
+      "imputation_median": -0.573576785,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "299_fBodyAcc-skewness()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.356939825,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "300_fBodyAcc-kurtosis()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.71941766,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "301_fBodyAcc-skewness()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.31154968,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "302_fBodyAcc-kurtosis()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.60343656,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "303_fBodyAcc-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9981351549999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "304_fBodyAcc-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.99917293,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "305_fBodyAcc-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.998630535,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "306_fBodyAcc-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.998587605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "307_fBodyAcc-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.9988290799999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "308_fBodyAcc-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.998791285,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "309_fBodyAcc-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.999230685,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "310_fBodyAcc-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.9996696350000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "311_fBodyAcc-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.998308395,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "312_fBodyAcc-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.99835474,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "313_fBodyAcc-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.99879669,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "314_fBodyAcc-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.99928605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "315_fBodyAcc-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.998335055,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "316_fBodyAcc-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.9984308399999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "317_fBodyAcc-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.985406275,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "318_fBodyAcc-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.9971849150000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "319_fBodyAcc-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.99757348,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "320_fBodyAcc-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.99743122,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "321_fBodyAcc-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.996412835,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "322_fBodyAcc-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.995514435,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "323_fBodyAcc-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.9955513650000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "324_fBodyAcc-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.998866535,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "325_fBodyAcc-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.98695727,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "326_fBodyAcc-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.996824105,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "327_fBodyAcc-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.9956955700000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "328_fBodyAcc-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.99583708,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "329_fBodyAcc-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.987759405,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "330_fBodyAcc-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.99664515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "331_fBodyAcc-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9865820949999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "332_fBodyAcc-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.997149895,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "333_fBodyAcc-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.998433015,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "334_fBodyAcc-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.9987883,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "335_fBodyAcc-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.9983927850000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "336_fBodyAcc-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.996842475,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "337_fBodyAcc-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.996050055,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "338_fBodyAcc-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.9985898099999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "339_fBodyAcc-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9880023849999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "340_fBodyAcc-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.99858605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "341_fBodyAcc-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.997915615,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "342_fBodyAcc-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.9958812,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "343_fBodyAcc-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.988055195,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "344_fBodyAcc-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.998538,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "345_fBodyAccJerk-mean()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9588180049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "346_fBodyAccJerk-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9326310250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "347_fBodyAccJerk-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9531099199999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "348_fBodyAccJerk-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.962668385,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "349_fBodyAccJerk-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.936334485,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "350_fBodyAccJerk-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.96371246,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "351_fBodyAccJerk-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.952922225,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "352_fBodyAccJerk-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9367993649999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "353_fBodyAccJerk-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9591394,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "354_fBodyAccJerk-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9718845899999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "355_fBodyAccJerk-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.94845231,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "356_fBodyAccJerk-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.96589428,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "357_fBodyAccJerk-min()-X",
+      "kind": "numeric",
+      "imputation_median": -0.98426459,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "358_fBodyAccJerk-min()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.971923705,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "359_fBodyAccJerk-min()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.97022331,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "360_fBodyAccJerk-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.942520215,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "361_fBodyAccJerk-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9988681349999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "362_fBodyAccJerk-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.9970215950000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "363_fBodyAccJerk-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.998557405,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "364_fBodyAccJerk-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9534126350000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "365_fBodyAccJerk-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.949063555,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "366_fBodyAccJerk-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9555115000000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "367_fBodyAccJerk-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.73644036,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "368_fBodyAccJerk-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.65571828,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "369_fBodyAccJerk-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.70844492,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "370_fBodyAccJerk-maxInds-X",
+      "kind": "numeric",
+      "imputation_median": -0.4,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "371_fBodyAccJerk-maxInds-Y",
+      "kind": "numeric",
+      "imputation_median": -0.4,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "372_fBodyAccJerk-maxInds-Z",
+      "kind": "numeric",
+      "imputation_median": -0.32,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "373_fBodyAccJerk-meanFreq()-X",
+      "kind": "numeric",
+      "imputation_median": -0.045347239,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "374_fBodyAccJerk-meanFreq()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.23568548,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "375_fBodyAccJerk-meanFreq()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.0959000995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "376_fBodyAccJerk-skewness()-X",
+      "kind": "numeric",
+      "imputation_median": -0.359148275,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "377_fBodyAccJerk-kurtosis()-X",
+      "kind": "numeric",
+      "imputation_median": -0.776195065,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "378_fBodyAccJerk-skewness()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.417467345,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "379_fBodyAccJerk-kurtosis()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.8557978449999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "380_fBodyAccJerk-skewness()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.520183165,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "381_fBodyAccJerk-kurtosis()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.85496485,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "382_fBodyAccJerk-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.999683605,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "383_fBodyAccJerk-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.999285785,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "384_fBodyAccJerk-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.9988929449999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "385_fBodyAccJerk-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.998835595,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "386_fBodyAccJerk-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.99913765,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "387_fBodyAccJerk-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.999008685,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "388_fBodyAccJerk-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.999402675,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "389_fBodyAccJerk-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.9998944750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "390_fBodyAccJerk-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9993719000000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "391_fBodyAccJerk-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.99860296,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "392_fBodyAccJerk-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.999011015,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "393_fBodyAccJerk-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.99936743,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "394_fBodyAccJerk-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.99903556,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "395_fBodyAccJerk-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.9984311100000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "396_fBodyAccJerk-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9959194899999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "397_fBodyAccJerk-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.99821268,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "398_fBodyAccJerk-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.9978692,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "399_fBodyAccJerk-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.998318025,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "400_fBodyAccJerk-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.99834925,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "401_fBodyAccJerk-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.9973793049999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "402_fBodyAccJerk-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.9983909950000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "403_fBodyAccJerk-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.999590175,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "404_fBodyAccJerk-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9973886750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "405_fBodyAccJerk-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.9976152250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "406_fBodyAccJerk-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.997593725,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "407_fBodyAccJerk-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.998514185,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "408_fBodyAccJerk-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.99712619,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "409_fBodyAccJerk-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.998019965,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "410_fBodyAccJerk-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9973519,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "411_fBodyAccJerk-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.9980885399999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "412_fBodyAccJerk-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.998915935,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "413_fBodyAccJerk-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.99918974,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "414_fBodyAccJerk-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.999070515,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "415_fBodyAccJerk-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.998239205,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "416_fBodyAccJerk-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.99787355,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "417_fBodyAccJerk-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.999397,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "418_fBodyAccJerk-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9973213400000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "419_fBodyAccJerk-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.999077965,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "420_fBodyAccJerk-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.99877905,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "421_fBodyAccJerk-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.997867955,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "422_fBodyAccJerk-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.998031735,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "423_fBodyAccJerk-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.9990644150000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "424_fBodyGyro-mean()-X",
+      "kind": "numeric",
+      "imputation_median": -0.902181585,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "425_fBodyGyro-mean()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.92483374,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "426_fBodyGyro-mean()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.89375083,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "427_fBodyGyro-std()-X",
+      "kind": "numeric",
+      "imputation_median": -0.91441909,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "428_fBodyGyro-std()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.913219185,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "429_fBodyGyro-std()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.89940909,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "430_fBodyGyro-mad()-X",
+      "kind": "numeric",
+      "imputation_median": -0.90267919,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "431_fBodyGyro-mad()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.926456825,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "432_fBodyGyro-mad()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.893562145,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "433_fBodyGyro-max()-X",
+      "kind": "numeric",
+      "imputation_median": -0.916926385,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "434_fBodyGyro-max()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.923801415,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "435_fBodyGyro-max()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.9173774050000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "436_fBodyGyro-min()-X",
+      "kind": "numeric",
+      "imputation_median": -0.98305413,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "437_fBodyGyro-min()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.97499649,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "438_fBodyGyro-min()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.972246725,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "439_fBodyGyro-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.9093802950000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "440_fBodyGyro-energy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.9959198199999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "441_fBodyGyro-energy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.99639294,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "442_fBodyGyro-energy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.993492635,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "443_fBodyGyro-iqr()-X",
+      "kind": "numeric",
+      "imputation_median": -0.94100553,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "444_fBodyGyro-iqr()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.948341,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "445_fBodyGyro-iqr()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.939347755,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "446_fBodyGyro-entropy()-X",
+      "kind": "numeric",
+      "imputation_median": -0.205097145,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "447_fBodyGyro-entropy()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.16047645500000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "448_fBodyGyro-entropy()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.26751663999999997,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "449_fBodyGyro-maxInds-X",
+      "kind": "numeric",
+      "imputation_median": -0.93333333,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "450_fBodyGyro-maxInds-Y",
+      "kind": "numeric",
+      "imputation_median": -0.93548387,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "451_fBodyGyro-maxInds-Z",
+      "kind": "numeric",
+      "imputation_median": -0.93103448,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "452_fBodyGyro-meanFreq()-X",
+      "kind": "numeric",
+      "imputation_median": -0.0990980345,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "453_fBodyGyro-meanFreq()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.17607359,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "454_fBodyGyro-meanFreq()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.051029019999999994,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "455_fBodyGyro-skewness()-X",
+      "kind": "numeric",
+      "imputation_median": -0.21711274,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "456_fBodyGyro-kurtosis()-X",
+      "kind": "numeric",
+      "imputation_median": -0.581073355,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "457_fBodyGyro-skewness()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.24084846,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "458_fBodyGyro-kurtosis()-Y",
+      "kind": "numeric",
+      "imputation_median": -0.651751435,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "459_fBodyGyro-skewness()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.27132694999999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "460_fBodyGyro-kurtosis()-Z",
+      "kind": "numeric",
+      "imputation_median": -0.6368495750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "461_fBodyGyro-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.99610365,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "462_fBodyGyro-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.998053355,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "463_fBodyGyro-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.99869901,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "464_fBodyGyro-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.998973245,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "465_fBodyGyro-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.99837909,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "466_fBodyGyro-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.998171275,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "467_fBodyGyro-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.9983126099999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "468_fBodyGyro-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.999531175,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "469_fBodyGyro-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9960211999999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "470_fBodyGyro-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.9985256250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "471_fBodyGyro-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.998083095,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "472_fBodyGyro-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.99844967,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "473_fBodyGyro-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.99596887,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "474_fBodyGyro-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.99870831,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "475_fBodyGyro-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9951349249999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "476_fBodyGyro-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.999137165,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "477_fBodyGyro-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.999555125,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "478_fBodyGyro-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.9995275400000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "479_fBodyGyro-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.9995429650000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "480_fBodyGyro-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.99897445,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "481_fBodyGyro-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.99853611,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "482_fBodyGyro-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.9995122599999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "483_fBodyGyro-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.9960173649999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "484_fBodyGyro-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.99943391,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "485_fBodyGyro-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.99940205,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "486_fBodyGyro-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.99846579,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "487_fBodyGyro-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.996098645,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "488_fBodyGyro-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.99944305,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "489_fBodyGyro-bandsEnergy()-1,8",
+      "kind": "numeric",
+      "imputation_median": -0.9941924849999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "490_fBodyGyro-bandsEnergy()-9,16",
+      "kind": "numeric",
+      "imputation_median": -0.9984867,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "491_fBodyGyro-bandsEnergy()-17,24",
+      "kind": "numeric",
+      "imputation_median": -0.99886527,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "492_fBodyGyro-bandsEnergy()-25,32",
+      "kind": "numeric",
+      "imputation_median": -0.999139445,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "493_fBodyGyro-bandsEnergy()-33,40",
+      "kind": "numeric",
+      "imputation_median": -0.99888674,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "494_fBodyGyro-bandsEnergy()-41,48",
+      "kind": "numeric",
+      "imputation_median": -0.99795404,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "495_fBodyGyro-bandsEnergy()-49,56",
+      "kind": "numeric",
+      "imputation_median": -0.99617353,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "496_fBodyGyro-bandsEnergy()-57,64",
+      "kind": "numeric",
+      "imputation_median": -0.999012655,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "497_fBodyGyro-bandsEnergy()-1,16",
+      "kind": "numeric",
+      "imputation_median": -0.99381897,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "498_fBodyGyro-bandsEnergy()-17,32",
+      "kind": "numeric",
+      "imputation_median": -0.998495465,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "499_fBodyGyro-bandsEnergy()-33,48",
+      "kind": "numeric",
+      "imputation_median": -0.998651425,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "500_fBodyGyro-bandsEnergy()-49,64",
+      "kind": "numeric",
+      "imputation_median": -0.9964955600000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "501_fBodyGyro-bandsEnergy()-1,24",
+      "kind": "numeric",
+      "imputation_median": -0.9936176999999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "502_fBodyGyro-bandsEnergy()-25,48",
+      "kind": "numeric",
+      "imputation_median": -0.998953255,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "503_fBodyAccMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.88561501,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "504_fBodyAccMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.862183005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "505_fBodyAccMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.8679968250000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "506_fBodyAccMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.8847076199999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "507_fBodyAccMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.9708602,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "508_fBodyAccMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.88561501,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "509_fBodyAccMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.987951445,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "510_fBodyAccMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.93621317,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "511_fBodyAccMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": -0.39118691,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "512_fBodyAccMag-maxInds",
+      "kind": "numeric",
+      "imputation_median": -0.79310345,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "513_fBodyAccMag-meanFreq()",
+      "kind": "numeric",
+      "imputation_median": 0.0676941165,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "514_fBodyAccMag-skewness()",
+      "kind": "numeric",
+      "imputation_median": -0.41850002500000005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "515_fBodyAccMag-kurtosis()",
+      "kind": "numeric",
+      "imputation_median": -0.732280975,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "516_fBodyBodyAccJerkMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.94033843,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "517_fBodyBodyAccJerkMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.937283885,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "518_fBodyBodyAccJerkMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.934289335,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "519_fBodyBodyAccJerkMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.9438950450000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "520_fBodyBodyAccJerkMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.9627883500000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "521_fBodyBodyAccJerkMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.94033843,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "522_fBodyBodyAccJerkMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.9974939599999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "523_fBodyBodyAccJerkMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.9505016150000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "524_fBodyBodyAccJerkMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": -0.74080641,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "525_fBodyBodyAccJerkMag-maxInds",
+      "kind": "numeric",
+      "imputation_median": -0.9047619,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "526_fBodyBodyAccJerkMag-meanFreq()",
+      "kind": "numeric",
+      "imputation_median": 0.16864544,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "527_fBodyBodyAccJerkMag-skewness()",
+      "kind": "numeric",
+      "imputation_median": -0.36478399,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "528_fBodyBodyAccJerkMag-kurtosis()",
+      "kind": "numeric",
+      "imputation_median": -0.727332235,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "529_fBodyBodyGyroMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.88643927,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "530_fBodyBodyGyroMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.8376984000000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "531_fBodyBodyGyroMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.859053495,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "532_fBodyBodyGyroMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.836295665,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "533_fBodyBodyGyroMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.9601362,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "534_fBodyBodyGyroMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.88643927,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "535_fBodyBodyGyroMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.98626563,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "536_fBodyBodyGyroMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.923297805,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "537_fBodyBodyGyroMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": -0.1902229,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "538_fBodyBodyGyroMag-maxInds",
+      "kind": "numeric",
+      "imputation_median": -0.94871795,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "539_fBodyBodyGyroMag-meanFreq()",
+      "kind": "numeric",
+      "imputation_median": -0.061596619500000005,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "540_fBodyBodyGyroMag-skewness()",
+      "kind": "numeric",
+      "imputation_median": -0.30925176499999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "541_fBodyBodyGyroMag-kurtosis()",
+      "kind": "numeric",
+      "imputation_median": -0.6555936950000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "542_fBodyBodyGyroJerkMag-mean()",
+      "kind": "numeric",
+      "imputation_median": -0.95239798,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "543_fBodyBodyGyroJerkMag-std()",
+      "kind": "numeric",
+      "imputation_median": -0.947139595,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "544_fBodyBodyGyroJerkMag-mad()",
+      "kind": "numeric",
+      "imputation_median": -0.94522289,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "545_fBodyBodyGyroJerkMag-max()",
+      "kind": "numeric",
+      "imputation_median": -0.9507957149999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "546_fBodyBodyGyroJerkMag-min()",
+      "kind": "numeric",
+      "imputation_median": -0.9756765,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "547_fBodyBodyGyroJerkMag-sma()",
+      "kind": "numeric",
+      "imputation_median": -0.95239798,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "548_fBodyBodyGyroJerkMag-energy()",
+      "kind": "numeric",
+      "imputation_median": -0.9984709949999999,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "549_fBodyBodyGyroJerkMag-iqr()",
+      "kind": "numeric",
+      "imputation_median": -0.9497675750000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "550_fBodyBodyGyroJerkMag-entropy()",
+      "kind": "numeric",
+      "imputation_median": -0.455569065,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "551_fBodyBodyGyroJerkMag-maxInds",
+      "kind": "numeric",
+      "imputation_median": -0.9047619,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "552_fBodyBodyGyroJerkMag-meanFreq()",
+      "kind": "numeric",
+      "imputation_median": 0.13399978,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "553_fBodyBodyGyroJerkMag-skewness()",
+      "kind": "numeric",
+      "imputation_median": -0.34368533,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "554_fBodyBodyGyroJerkMag-kurtosis()",
+      "kind": "numeric",
+      "imputation_median": -0.711692365,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "555_angle(tBodyAccMean,gravity)",
+      "kind": "numeric",
+      "imputation_median": 0.00950907335,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "556_angle(tBodyAccJerkMean),gravityMean)",
+      "kind": "numeric",
+      "imputation_median": 0.0089430375,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "557_angle(tBodyGyroMean,gravityMean)",
+      "kind": "numeric",
+      "imputation_median": 0.0087348478,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "558_angle(tBodyGyroJerkMean,gravityMean)",
+      "kind": "numeric",
+      "imputation_median": -0.00036792713999999997,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "559_angle(X,gravityMean)",
+      "kind": "numeric",
+      "imputation_median": -0.70941736,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "560_angle(Y,gravityMean)",
+      "kind": "numeric",
+      "imputation_median": 0.182071145,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "561_angle(Z,gravityMean)",
+      "kind": "numeric",
+      "imputation_median": 0.0031811947,
+      "all_training_values_missing": false
+    }
+  ],
+  "split": "official",
+  "seed": null,
+  "requested_test_fraction": null,
+  "train_rows": 7352,
+  "test_rows": 2947,
+  "feature_count": 561,
+  "class_counts": {
+    "train": [
+      1226,
+      1073,
+      986,
+      1286,
+      1374,
+      1407
+    ],
+    "test": [
+      496,
+      471,
+      420,
+      491,
+      532,
+      537
+    ]
+  },
+  "notes": [
+    "Uses the 561 supplied engineered features; subject IDs are metadata, not predictors. Original feature normalization is retained."
+  ],
+  "numpy_version": "2.5.5"
+}

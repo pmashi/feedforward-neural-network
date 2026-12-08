@@ -1,0 +1,140 @@
+{
+  "benchmark": 9,
+  "name": "Wine",
+  "target": "cultivar",
+  "classes": [
+    "1",
+    "2",
+    "3"
+  ],
+  "feature_names": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280_od315",
+    "proline"
+  ],
+  "raw_feature_names": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280_od315",
+    "proline"
+  ],
+  "transformations": [
+    {
+      "feature": "alcohol",
+      "kind": "numeric",
+      "imputation_median": 13.04,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "malic_acid",
+      "kind": "numeric",
+      "imputation_median": 1.87,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "ash",
+      "kind": "numeric",
+      "imputation_median": 2.36,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "alcalinity_of_ash",
+      "kind": "numeric",
+      "imputation_median": 19.5,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "magnesium",
+      "kind": "numeric",
+      "imputation_median": 97.5,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "total_phenols",
+      "kind": "numeric",
+      "imputation_median": 2.355,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "flavanoids",
+      "kind": "numeric",
+      "imputation_median": 2.17,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "nonflavanoid_phenols",
+      "kind": "numeric",
+      "imputation_median": 0.335,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "proanthocyanins",
+      "kind": "numeric",
+      "imputation_median": 1.55,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "color_intensity",
+      "kind": "numeric",
+      "imputation_median": 4.6899999999999995,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "hue",
+      "kind": "numeric",
+      "imputation_median": 0.96,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "od280_od315",
+      "kind": "numeric",
+      "imputation_median": 2.795,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "proline",
+      "kind": "numeric",
+      "imputation_median": 660.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "split": "stratified",
+  "seed": 42,
+  "requested_test_fraction": 0.2,
+  "train_rows": 142,
+  "test_rows": 36,
+  "feature_count": 13,
+  "class_counts": {
+    "train": [
+      47,
+      57,
+      38
+    ],
+    "test": [
+      12,
+      14,
+      10
+    ]
+  },
+  "notes": [],
+  "numpy_version": "2.5.5"
+}

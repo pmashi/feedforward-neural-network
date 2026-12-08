@@ -1,0 +1,90 @@
+{
+  "benchmark": 3,
+  "name": "Computer hardware",
+  "target": "PRP_band",
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "feature_names": [
+    "MYCT",
+    "MMIN",
+    "MMAX",
+    "CACH",
+    "CHMIN",
+    "CHMAX"
+  ],
+  "raw_feature_names": [
+    "MYCT",
+    "MMIN",
+    "MMAX",
+    "CACH",
+    "CHMIN",
+    "CHMAX"
+  ],
+  "transformations": [
+    {
+      "feature": "MYCT",
+      "kind": "numeric",
+      "imputation_median": 110.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "MMIN",
+      "kind": "numeric",
+      "imputation_median": 2000.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "MMAX",
+      "kind": "numeric",
+      "imputation_median": 8000.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CACH",
+      "kind": "numeric",
+      "imputation_median": 8.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CHMIN",
+      "kind": "numeric",
+      "imputation_median": 3.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CHMAX",
+      "kind": "numeric",
+      "imputation_median": 8.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "split": "stratified",
+  "seed": 42,
+  "requested_test_fraction": 0.2,
+  "train_rows": 168,
+  "test_rows": 41,
+  "feature_count": 6,
+  "class_counts": {
+    "train": [
+      25,
+      97,
+      22,
+      24
+    ],
+    "test": [
+      6,
+      24,
+      5,
+      6
+    ]
+  },
+  "notes": [
+    "Adapted regression task: PRP bands have inclusive upper bounds [20, 100, 200]; final band is above the last bound. Band IDs start at 0.",
+    "Vendor, model, raw PRP and estimated performance ERP are excluded from predictors. Results are not directly comparable to the original regression task."
+  ],
+  "numpy_version": "2.5.5"
+}
