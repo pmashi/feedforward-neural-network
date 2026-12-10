@@ -1,54 +1,28 @@
-# Benchmark preprocessing
+# Data preparation and report scripts
 
-From the repository root:
+Run commands from the repository root using the virtual environment described in
+[the main README](../README.md). Existing data is already prepared; normal training
+does not require rerunning preprocessing.
 
-```sh
-python -m pip install -r scripts/requirements.txt
-python scripts/process_benchmarks.py
+## Prepare data (optional)
+
+```text
+.\.venv\Scripts\python.exe scripts/process_benchmarks.py
 ```
 
-Process individual benchmarks with `--benchmarks 1 6 10`. Other options are
-`--seed 42`, `--test-fraction 0.2`, `--data-dir PATH`, `--output-dir PATH`, and
-`--hardware-bins 20 100 200`. Defaults resolve relative to the script, so the
-command also works from another working directory. Rerunning replaces generated
-outputs for the selected benchmarks; original data is preserved.
+Reads `data/raw/benchmark1/` through `benchmark10/` and writes `dataset.npz`
+(arrays, labels, and source-row indices) and `metadata.json` (features, classes,
+transformations, and split details) under `data/processed/`.
+**Rerunning replaces processed outputs.** Use `--benchmarks 1 6 10` to select datasets
+or `--output-dir PATH` for a separate preprocessing output.
 
-Raw inputs live in `data/raw/benchmark1/` through `data/raw/benchmark10/`.
-`--data-dir` defaults to `data/raw` and must point to the directory containing
-these benchmark folders. Outputs default to `data/processed`; original ZIP
-archives remain in `data/zip`.
+Categorical features are one-hot encoded with a missing/unknown column. Missing
+numeric values use training medians, or zero for an entirely missing training
+column. This script does not scale features. For FNN training, `src/data.py`
+reuses the saved partitions, creates a validation subset, and refits encoding,
+imputation, and numeric standardization on fitting rows only.
 
-Each `data/processed/benchmarkN/` contains:
-
-- `dataset.npz`: finite float32 `X_train`, `X_test`; zero-based int32 `y_train`,
-  `y_test`; and original zero-based `train_indices`, `test_indices`.
-- `metadata.json`: feature names, class labels in encoded ID order, class counts,
-  split settings, fitted transformations, and dataset-specific decisions.
-
-```python
-import json
-import numpy as np
-
-folder = "data/processed/benchmark1"
-with np.load(f"{folder}/dataset.npz", allow_pickle=False) as data:
-    X_train, y_train = data["X_train"], data["y_train"]
-    X_test, y_test = data["X_test"], data["y_test"]
-with open(f"{folder}/metadata.json", encoding="utf-8") as stream:
-    metadata = json.load(stream)
-# tree.fit(X_train, y_train)
-# predictions = tree.predict(X_test)
-# Original class label for prediction i: metadata["classes"][i]
-```
-
-The decision tree can use numeric threshold splits for all output columns.
-Nominal predictors are one-hot encoded, avoiding artificial category ordering.
-Each categorical predictor gets a separate missing/unseen-category column.
-Numeric missing values use training medians (zero if the training column is
-entirely missing). No scaling is applied. These encodings support all three
-requested criteria, but one-hot binary splitting is not the same algorithm as
-native multiway categorical splitting; describe that choice in the report.
-
-## Dataset decisions
+## Dataset choices
 
 | Benchmark | Target and preparation | Split |
 | --- | --- | --- |
@@ -63,28 +37,28 @@ native multiway categorical splitting; describe that choice in the report.
 | 9: Wine | Cultivar; 13 numeric predictors | Stratified 80/20 |
 | 10: Wine quality | Original quality score as class; red and white combined with color feature | Stratified 80/20 |
 
-Computer Hardware is originally **regression**, so the fixed classification bands
-are a project-specific adaptation, not a standard classification benchmark.
-Change thresholds explicitly if your instructor requires different classes.
-Japanese Vowels summaries discard temporal order. Steel Industry uses same-time
-energy measurements to classify load type; this is not forecasting. Its saved
-row indices reference timestamp-sorted rows. For official splits, indices refer
-to training rows followed by test rows; Wine Quality uses red then white rows.
 
-All learned preprocessing uses only the training partition. Stratified splits
-retain singleton classes in training; per-class rounding can change the overall
-test fraction slightly. Official splits ignore seed and test fraction. HAR
-subject IDs are saved as `groups_train` and `groups_test`, and overlap is checked.
-Original source duplicates are retained; random row splits do not guarantee
-that duplicate feature vectors are isolated in a single partition.
+Hardware's fixed PRP bands adapt a regression task to classification. Vowel summaries
+discard temporal order, and Steel predicts same-time load type rather than future
+load. Official splits are preserved; stratified splits retain singleton classes in
+training. Original duplicates remain and may cross random partition boundaries.
+The original HAR ZIP is retained in `data/raw/benchmark5/`.
 
-Use the same saved partitions for all classifiers. If tuning with cross-validation,
-refit preprocessing on each fold's training rows from the raw data; do not use
-the held-out test set for tuning. Baselines that require scaling should fit their
-scaler on training data only.
+Keep the saved splits and default hardware thresholds `[20, 100, 200]` for the FNN
+experiments. `src/data.py` checks that raw labels match the saved labels. Changing
+preprocessing settings requires checking this compatibility before training.
 
-Run focused preprocessing checks with:
+## Supplementary experiments and report tables
 
-```sh
-python -m unittest discover -s scripts -p "test_*.py"
+```text
+.\.venv\Scripts\python.exe scripts/report_experiments.py
+.\.venv\Scripts\python.exe scripts/build_report_tables.py
 ```
+
+The first command runs nearest-centroid comparisons, the Wine parameter sweep,
+and correctness examples. It refuses to overwrite the existing
+`results/report_experiments.json`; the measurements are already supplied.
+The second command regenerates the report's three included `.tex` files from
+`results/fnn_seed42/` and `results/report_experiments.json`. It does not train models
+or incorporate a new benchmark run automatically. See the main README for tests,
+training, prediction exports, and PDF compilation.

@@ -1,0 +1,61 @@
+{
+  "loss": 0.6119262262348726,
+  "accuracy": 0.7410102739726028,
+  "macro_f1": 0.659909927090918,
+  "per_class_f1": [
+    0.9462126476719944,
+    0.4705467372134039,
+    0.5629703963873558
+  ],
+  "confusion_matrix": [
+    [
+      3404,
+      9,
+      291
+    ],
+    [
+      64,
+      667,
+      685
+    ],
+    [
+      23,
+      743,
+      1122
+    ]
+  ],
+  "test_evaluation_seconds": 0.0033166000011988217,
+  "best_epoch": 190,
+  "epochs_run": 200,
+  "training_seconds": 14.800527999999758,
+  "preparation_seconds": 0.9035801999998512,
+  "majority_baseline": {
+    "accuracy": 0.5285388127853882,
+    "macro_f1": 0.23052028877271594,
+    "per_class_f1": [
+      0.6915608663181478,
+      0.0,
+      0.0
+    ],
+    "confusion_matrix": [
+      [
+        3704,
+        0,
+        0
+      ],
+      [
+        1416,
+        0,
+        0
+      ],
+      [
+        1888,
+        0,
+        0
+      ]
+    ]
+  },
+  "data_array_bytes": 2803200,
+  "model_parameter_bytes": 5656,
+  "memory_note": "Array storage only; not peak process memory"
+}

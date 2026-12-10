@@ -1,0 +1,12 @@
+[
+  {
+    "benchmark": 9,
+    "name": "Wine",
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "baseline_accuracy": 0.3888888888888889,
+    "best_epoch": 200,
+    "epochs_run": 200,
+    "training_seconds": 0.04313440000987612
+  }
+]

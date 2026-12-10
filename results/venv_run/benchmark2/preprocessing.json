@@ -1,0 +1,270 @@
+{
+  "feature_names": [
+    "Age",
+    "Number of sexual partners",
+    "First sexual intercourse",
+    "Num of pregnancies",
+    "Smokes",
+    "Smokes (years)",
+    "Smokes (packs/year)",
+    "Hormonal Contraceptives",
+    "Hormonal Contraceptives (years)",
+    "IUD",
+    "IUD (years)",
+    "STDs",
+    "STDs (number)",
+    "STDs:condylomatosis",
+    "STDs:cervical condylomatosis",
+    "STDs:vaginal condylomatosis",
+    "STDs:vulvo-perineal condylomatosis",
+    "STDs:syphilis",
+    "STDs:pelvic inflammatory disease",
+    "STDs:genital herpes",
+    "STDs:molluscum contagiosum",
+    "STDs:AIDS",
+    "STDs:HIV",
+    "STDs:Hepatitis B",
+    "STDs:HPV",
+    "STDs: Number of diagnosis",
+    "STDs: Time since first diagnosis",
+    "STDs: Time since last diagnosis"
+  ],
+  "transformations": [
+    {
+      "feature": "Age",
+      "kind": "numeric",
+      "imputation_median": 25.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Number of sexual partners",
+      "kind": "numeric",
+      "imputation_median": 2.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "First sexual intercourse",
+      "kind": "numeric",
+      "imputation_median": 17.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Num of pregnancies",
+      "kind": "numeric",
+      "imputation_median": 2.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Smokes",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Smokes (years)",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Smokes (packs/year)",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Hormonal Contraceptives",
+      "kind": "numeric",
+      "imputation_median": 1.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Hormonal Contraceptives (years)",
+      "kind": "numeric",
+      "imputation_median": 0.45999999999999996,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "IUD",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "IUD (years)",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs (number)",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:condylomatosis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:cervical condylomatosis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:vaginal condylomatosis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:vulvo-perineal condylomatosis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:syphilis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:pelvic inflammatory disease",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:genital herpes",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:molluscum contagiosum",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:AIDS",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:HIV",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:Hepatitis B",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs:HPV",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs: Number of diagnosis",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs: Time since first diagnosis",
+      "kind": "numeric",
+      "imputation_median": 3.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "STDs: Time since last diagnosis",
+      "kind": "numeric",
+      "imputation_median": 3.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "mean": [
+    26.91985428051002,
+    2.5391621129326047,
+    16.99089253187614,
+    2.2823315118397085,
+    0.14389799635701275,
+    1.2901562535371938,
+    0.511987656707543,
+    0.6812386156648452,
+    2.0398036450256196,
+    0.10200364298724955,
+    0.5260837886937112,
+    0.08743169398907104,
+    0.15300546448087432,
+    0.0546448087431694,
+    0.0,
+    0.00546448087431694,
+    0.052823315118397086,
+    0.020036429872495445,
+    0.0,
+    0.0018214936247723133,
+    0.0,
+    0.0,
+    0.018214936247723135,
+    0.0,
+    0.0,
+    0.08561020036429873,
+    3.1766848816029145,
+    3.134790528233151
+  ],
+  "scale": [
+    8.832222178627845,
+    1.5019162105156676,
+    2.798306299696398,
+    1.4214327514113292,
+    0.3509862718133715,
+    4.344993796349447,
+    2.4678999831619928,
+    0.4659963134960303,
+    3.675662521177218,
+    0.30265310142897806,
+    2.0743325479248895,
+    0.2824666225862314,
+    0.5350170502425928,
+    0.22728562123590626,
+    1.0,
+    0.07371987739471061,
+    0.22368060375969037,
+    0.1401248420176095,
+    1.0,
+    0.042640072534497725,
+    1.0,
+    1.0,
+    0.1337279041382707,
+    1.0,
+    1.0,
+    0.3106381016643105,
+    1.6228455335166245,
+    1.4796897602952694
+  ],
+  "classes": [
+    "0",
+    "1"
+  ],
+  "notes": [
+    "Other screening outcomes and diagnosis columns are excluded to avoid using diagnostic results as risk predictors."
+  ],
+  "validation_split": "stratified"
+}

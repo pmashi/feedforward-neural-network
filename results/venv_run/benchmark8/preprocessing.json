@@ -1,0 +1,139 @@
+{
+  "feature_names": [
+    "Usage_kWh",
+    "Lagging_Current_Reactive.Power_kVarh",
+    "Leading_Current_Reactive_Power_kVarh",
+    "CO2(tCO2)",
+    "Lagging_Current_Power_Factor",
+    "Leading_Current_Power_Factor",
+    "NSM",
+    "WeekStatus=Weekday",
+    "WeekStatus=Weekend",
+    "WeekStatus=<missing_or_unknown>",
+    "Day_of_week=Friday",
+    "Day_of_week=Monday",
+    "Day_of_week=Saturday",
+    "Day_of_week=Sunday",
+    "Day_of_week=Thursday",
+    "Day_of_week=Tuesday",
+    "Day_of_week=Wednesday",
+    "Day_of_week=<missing_or_unknown>"
+  ],
+  "transformations": [
+    {
+      "feature": "Usage_kWh",
+      "kind": "numeric",
+      "imputation_median": 4.75,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Lagging_Current_Reactive.Power_kVarh",
+      "kind": "numeric",
+      "imputation_median": 4.86,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Leading_Current_Reactive_Power_kVarh",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CO2(tCO2)",
+      "kind": "numeric",
+      "imputation_median": 0.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Lagging_Current_Power_Factor",
+      "kind": "numeric",
+      "imputation_median": 89.13,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "Leading_Current_Power_Factor",
+      "kind": "numeric",
+      "imputation_median": 100.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "NSM",
+      "kind": "numeric",
+      "imputation_median": 42300.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "WeekStatus",
+      "kind": "one_hot",
+      "categories": [
+        "Weekday",
+        "Weekend"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "Day_of_week",
+      "kind": "one_hot",
+      "categories": [
+        "Friday",
+        "Monday",
+        "Saturday",
+        "Sunday",
+        "Thursday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    }
+  ],
+  "mean": [
+    29.097774809897942,
+    13.168165883403292,
+    4.08428895545677,
+    0.01232820493886569,
+    81.42822075204839,
+    84.52159955380885,
+    42705.391304347824,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    34.774819398353614,
+    16.52825298376286,
+    7.848570007991666,
+    0.016755230835853036,
+    18.142854109792307,
+    30.497827613818632,
+    24935.3087630322,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "classes": [
+    "Light_Load",
+    "Maximum_Load",
+    "Medium_Load"
+  ],
+  "notes": [
+    "Rows sorted by timestamp, then split chronologically. Timestamp excluded; row indices refer to this sorted order.",
+    "This classifies load type using same-time measurements, including Usage_kWh; it is not a future-load forecast."
+  ],
+  "validation_split": "chronological"
+}

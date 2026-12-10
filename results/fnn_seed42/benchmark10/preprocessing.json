@@ -1,0 +1,140 @@
+{
+  "feature_names": [
+    "fixed acidity",
+    "volatile acidity",
+    "citric acid",
+    "residual sugar",
+    "chlorides",
+    "free sulfur dioxide",
+    "total sulfur dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol",
+    "wine_color=red",
+    "wine_color=white",
+    "wine_color=<missing_or_unknown>"
+  ],
+  "transformations": [
+    {
+      "feature": "fixed acidity",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "volatile acidity",
+      "kind": "numeric",
+      "imputation_median": 0.29,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "citric acid",
+      "kind": "numeric",
+      "imputation_median": 0.31,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "residual sugar",
+      "kind": "numeric",
+      "imputation_median": 2.9,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "chlorides",
+      "kind": "numeric",
+      "imputation_median": 0.047,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "free sulfur dioxide",
+      "kind": "numeric",
+      "imputation_median": 29.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "total sulfur dioxide",
+      "kind": "numeric",
+      "imputation_median": 117.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "density",
+      "kind": "numeric",
+      "imputation_median": 0.9948,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "pH",
+      "kind": "numeric",
+      "imputation_median": 3.21,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "sulphates",
+      "kind": "numeric",
+      "imputation_median": 0.51,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "alcohol",
+      "kind": "numeric",
+      "imputation_median": 10.3,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "wine_color",
+      "kind": "one_hot",
+      "categories": [
+        "red",
+        "white"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    }
+  ],
+  "mean": [
+    7.211453324963658,
+    0.3414545237006937,
+    0.31713426432234376,
+    5.367432624933465,
+    0.056596727743278744,
+    30.56436477382098,
+    115.12957170356111,
+    0.9946671351288464,
+    3.2188883558044763,
+    0.533332529785228,
+    10.499127348072834,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    1.288558786124966,
+    0.16624818211347525,
+    0.14587294028192668,
+    4.746499007708809,
+    0.036060551195870254,
+    17.608067484118333,
+    56.80812769653952,
+    0.003041651174383423,
+    0.1609458796809207,
+    0.14768696652336427,
+    1.187205122271803,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "classes": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "notes": [
+    "Red and white wines are combined with a color feature. Original integer quality scores are classification labels."
+  ],
+  "validation_split": "stratified"
+}

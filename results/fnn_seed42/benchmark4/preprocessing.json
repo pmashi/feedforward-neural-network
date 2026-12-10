@@ -1,0 +1,193 @@
+{
+  "feature_names": [
+    "wife_age",
+    "wife_education=1",
+    "wife_education=2",
+    "wife_education=3",
+    "wife_education=4",
+    "wife_education=<missing_or_unknown>",
+    "husband_education=1",
+    "husband_education=2",
+    "husband_education=3",
+    "husband_education=4",
+    "husband_education=<missing_or_unknown>",
+    "children",
+    "wife_religion=0",
+    "wife_religion=1",
+    "wife_religion=<missing_or_unknown>",
+    "wife_working=0",
+    "wife_working=1",
+    "wife_working=<missing_or_unknown>",
+    "husband_occupation=1",
+    "husband_occupation=2",
+    "husband_occupation=3",
+    "husband_occupation=4",
+    "husband_occupation=<missing_or_unknown>",
+    "living_standard=1",
+    "living_standard=2",
+    "living_standard=3",
+    "living_standard=4",
+    "living_standard=<missing_or_unknown>",
+    "media_exposure=0",
+    "media_exposure=1",
+    "media_exposure=<missing_or_unknown>"
+  ],
+  "transformations": [
+    {
+      "feature": "wife_age",
+      "kind": "numeric",
+      "imputation_median": 32.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "wife_education",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "husband_education",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "children",
+      "kind": "numeric",
+      "imputation_median": 3.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "wife_religion",
+      "kind": "one_hot",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "wife_working",
+      "kind": "one_hot",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "husband_occupation",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "living_standard",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "media_exposure",
+      "kind": "one_hot",
+      "categories": [
+        "0",
+        "1"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    }
+  ],
+  "mean": [
+    32.66242038216561,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.268577494692144,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scale": [
+    8.358517128002878,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.378925941397241,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "classes": [
+    "1",
+    "2",
+    "3"
+  ],
+  "notes": [],
+  "validation_split": "stratified"
+}

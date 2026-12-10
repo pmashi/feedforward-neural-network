@@ -1,0 +1,134 @@
+{
+  "feature_names": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280_od315",
+    "proline"
+  ],
+  "transformations": [
+    {
+      "feature": "alcohol",
+      "kind": "numeric",
+      "imputation_median": 13.05,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "malic_acid",
+      "kind": "numeric",
+      "imputation_median": 1.8650000000000002,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "ash",
+      "kind": "numeric",
+      "imputation_median": 2.36,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "alcalinity_of_ash",
+      "kind": "numeric",
+      "imputation_median": 19.05,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "magnesium",
+      "kind": "numeric",
+      "imputation_median": 98.5,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "total_phenols",
+      "kind": "numeric",
+      "imputation_median": 2.335,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "flavanoids",
+      "kind": "numeric",
+      "imputation_median": 2.12,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "nonflavanoid_phenols",
+      "kind": "numeric",
+      "imputation_median": 0.32,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "proanthocyanins",
+      "kind": "numeric",
+      "imputation_median": 1.5350000000000001,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "color_intensity",
+      "kind": "numeric",
+      "imputation_median": 4.64,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "hue",
+      "kind": "numeric",
+      "imputation_median": 0.965,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "od280_od315",
+      "kind": "numeric",
+      "imputation_median": 2.78,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "proline",
+      "kind": "numeric",
+      "imputation_median": 666.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "mean": [
+    12.984649131172581,
+    2.277105262927842,
+    2.3700877198001793,
+    19.59122804173252,
+    100.64035087719299,
+    2.3058771898871973,
+    2.0557017666206026,
+    0.3578947349859957,
+    1.6113157884070748,
+    4.888421042969353,
+    0.9606666659054003,
+    2.6473684206343533,
+    745.8333333333334
+  ],
+  "scale": [
+    0.8383172228940542,
+    1.0265576334848483,
+    0.2680124930772565,
+    3.517663732714094,
+    14.288461295488561,
+    0.618787456550903,
+    0.970058757694029,
+    0.12289257685966602,
+    0.5844183124741016,
+    2.1599372792531897,
+    0.22097799783835123,
+    0.7112159793642288,
+    298.3918863445474
+  ],
+  "classes": [
+    "1",
+    "2",
+    "3"
+  ],
+  "notes": [],
+  "validation_split": "stratified"
+}

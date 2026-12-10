@@ -1,0 +1,75 @@
+{
+  "feature_names": [
+    "MYCT",
+    "MMIN",
+    "MMAX",
+    "CACH",
+    "CHMIN",
+    "CHMAX"
+  ],
+  "transformations": [
+    {
+      "feature": "MYCT",
+      "kind": "numeric",
+      "imputation_median": 110.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "MMIN",
+      "kind": "numeric",
+      "imputation_median": 2000.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "MMAX",
+      "kind": "numeric",
+      "imputation_median": 8000.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CACH",
+      "kind": "numeric",
+      "imputation_median": 8.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CHMIN",
+      "kind": "numeric",
+      "imputation_median": 2.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "CHMAX",
+      "kind": "numeric",
+      "imputation_median": 8.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "mean": [
+    221.9925925925926,
+    3016.3555555555554,
+    12045.288888888888,
+    27.644444444444446,
+    4.62962962962963,
+    17.17037037037037
+  ],
+  "scale": [
+    282.50693852629655,
+    4234.880605193836,
+    12042.146255035037,
+    44.89815085966552,
+    6.549798685897816,
+    23.81519612620254
+  ],
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "notes": [
+    "Adapted regression task: PRP bands have inclusive upper bounds [20, 100, 200]; final band is above the last bound. Band IDs start at 0.",
+    "Vendor, model, raw PRP and estimated performance ERP are excluded from predictors. Results are not directly comparable to the original regression task."
+  ],
+  "validation_split": "stratified"
+}

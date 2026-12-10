@@ -1,0 +1,31 @@
+{
+  "benchmarks": [
+    9
+  ],
+  "hidden": [
+    32
+  ],
+  "epochs": 200,
+  "batch_size": 64,
+  "learning_rate": 0.03,
+  "patience": 25,
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "prediction_rows": 0,
+  "output_dir": "results\\prediction_export",
+  "benchmark": 9,
+  "name": "Wine",
+  "sizes": [
+    13,
+    32,
+    3
+  ],
+  "numpy": "2.5.2",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "train_rows": 114,
+  "validation_rows": 28,
+  "test_rows": 36,
+  "optimizer": "mini-batch SGD",
+  "dtype": "float64 computation, float32 input storage"
+}

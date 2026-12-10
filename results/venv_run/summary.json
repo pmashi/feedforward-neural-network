@@ -1,0 +1,102 @@
+[
+  {
+    "benchmark": 1,
+    "name": "Breast cancer",
+    "accuracy": 0.6842105263157895,
+    "macro_f1": 0.45425531914893613,
+    "baseline_accuracy": 0.7017543859649122,
+    "best_epoch": 19,
+    "epochs_run": 44,
+    "training_seconds": 0.013476399995852262
+  },
+  {
+    "benchmark": 2,
+    "name": "Cervical cancer risk factors",
+    "accuracy": 0.936046511627907,
+    "macro_f1": 0.48348348348348347,
+    "baseline_accuracy": 0.936046511627907,
+    "best_epoch": 181,
+    "epochs_run": 200,
+    "training_seconds": 0.1405181000009179
+  },
+  {
+    "benchmark": 3,
+    "name": "Computer hardware",
+    "accuracy": 0.7317073170731707,
+    "macro_f1": 0.5218328840970351,
+    "baseline_accuracy": 0.5853658536585366,
+    "best_epoch": 30,
+    "epochs_run": 55,
+    "training_seconds": 0.013032699993345886
+  },
+  {
+    "benchmark": 4,
+    "name": "Contraceptive method choice",
+    "accuracy": 0.535593220338983,
+    "macro_f1": 0.4979131857908705,
+    "baseline_accuracy": 0.4271186440677966,
+    "best_epoch": 61,
+    "epochs_run": 86,
+    "training_seconds": 0.1395800999889616
+  },
+  {
+    "benchmark": 5,
+    "name": "Human activity recognition",
+    "accuracy": 0.9358669833729216,
+    "macro_f1": 0.9348161735804869,
+    "baseline_accuracy": 0.18221920597217509,
+    "best_epoch": 37,
+    "epochs_run": 62,
+    "training_seconds": 2.5739706000022124
+  },
+  {
+    "benchmark": 6,
+    "name": "Japanese vowels",
+    "accuracy": 0.9675675675675676,
+    "macro_f1": 0.9702264593752601,
+    "baseline_accuracy": 0.08378378378378379,
+    "best_epoch": 200,
+    "epochs_run": 200,
+    "training_seconds": 0.08588440000312403
+  },
+  {
+    "benchmark": 7,
+    "name": "Poker hand",
+    "accuracy": 0.564144,
+    "macro_f1": 0.1152059734299639,
+    "baseline_accuracy": 0.501209,
+    "best_epoch": 199,
+    "epochs_run": 200,
+    "training_seconds": 6.434222199983196
+  },
+  {
+    "benchmark": 8,
+    "name": "Steel industry",
+    "accuracy": 0.7410102739726028,
+    "macro_f1": 0.659909927090918,
+    "baseline_accuracy": 0.5285388127853882,
+    "best_epoch": 190,
+    "epochs_run": 200,
+    "training_seconds": 5.679359400004614
+  },
+  {
+    "benchmark": 9,
+    "name": "Wine",
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "baseline_accuracy": 0.3888888888888889,
+    "best_epoch": 200,
+    "epochs_run": 200,
+    "training_seconds": 0.04172959999414161
+  },
+  {
+    "benchmark": 10,
+    "name": "Wine quality",
+    "accuracy": 0.5546153846153846,
+    "macro_f1": 0.27551345117386494,
+    "baseline_accuracy": 0.43615384615384617,
+    "best_epoch": 186,
+    "epochs_run": 200,
+    "training_seconds": 1.125632699986454
+  }
+]

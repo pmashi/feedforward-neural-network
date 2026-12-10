@@ -1,1 +1,13 @@
 assignment.txt
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated LaTeX build files (keep report sources and PDF)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

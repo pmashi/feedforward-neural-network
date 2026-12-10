@@ -1,0 +1,39 @@
+{
+  "benchmarks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "hidden": [
+    32
+  ],
+  "epochs": 200,
+  "batch_size": 64,
+  "learning_rate": 0.03,
+  "patience": 25,
+  "seed": 42,
+  "validation_fraction": 0.2,
+  "output_dir": "results\\venv_run",
+  "benchmark": 7,
+  "name": "Poker hand",
+  "sizes": [
+    30,
+    32,
+    10
+  ],
+  "numpy": "2.5.5",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "train_rows": 20007,
+  "validation_rows": 5003,
+  "test_rows": 1000000,
+  "optimizer": "mini-batch SGD",
+  "dtype": "float64 computation, float32 input storage"
+}

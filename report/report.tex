@@ -1,0 +1,724 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,longtable}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\todo}[1]{\par\medskip\noindent\textbf{TODO:} #1\par\medskip}
+\title{Feedforward Neural Network for Classification}
+\author{Pei Ma\\[0.4em]\large ESE 327: Fundamental Algorithms in Machine Learning Systems}
+\date{December 10th, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This project evaluates a feedforward neural network trained with explicit
+backpropagation and mini-batch stochastic gradient descent. The Python and NumPy
+implementation is assessed using numerical gradient checks, a small XOR example,
+and ten classification benchmarks. The baseline network has one hidden layer with
+32 ReLU units. It exceeds majority-class accuracy on eight benchmarks and achieves
+higher accuracy than a nearest-centroid classifier on eight, tying it on the other
+two. Test accuracy ranges from 53.56\% on Contraceptive Method Choice to 100\% on
+Wine. Macro-F1 reveals substantial minority-class failures on several datasets,
+particularly Poker Hand and Cervical Cancer. A separate 24-run Wine experiment
+examines network size, learning rate, and batch size using validation data only.
+Recorded training time across the ten baseline runs totals 39.57 seconds. Memory
+results describe array storage rather than peak process memory. The findings support
+numerical correctness and demonstrate useful classification performance on several
+tasks, while identifying limits associated with imbalance, small evaluation sets,
+and restricted parameter exploration.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{Introduction}
+A classification model maps a feature vector to one of a finite set of labels.
+A feedforward neural network builds this mapping by composing affine transformations
+and nonlinear activations. Hidden layers allow nonlinear decision boundaries that
+a single affine classifier cannot represent; backpropagation supplies the gradients
+needed to adjust the parameters efficiently~\cite{dl}.
+
+The objective of this project is to implement and evaluate an FNN with at least one
+hidden layer and explicit backpropagation, using the ten benchmark datasets already
+prepared for the project. NumPy provides array operations and matrix multiplication;
+the training procedure does not use automatic differentiation or a neural-network
+framework. The experiments address three questions: whether the computed derivatives
+and updates behave correctly, how well the network classifies held-out examples,
+and how selected parameters affect learning. Majority-class and nearest-centroid
+baselines provide reference points for interpreting the scores.
+
+\section{Mathematical Method}
+\subsection{Model and objective}
+The design of the neural network consists of an input layer, hidden layers, and an 
+output layer. 
+
+The input layer is a numerical representation of input data, where each 
+neural corresponds to an input feature. This layer can be described as  
+vector, or an input matrix 
+\[A^{(0)} = X \in \mathbb{R}^{r\times d_0}\] 
+where $r$ is the number of data samples and $d_0$ is the number of input features.
+
+In each hidden layer, an affine transformation is applied to the activations 
+of the previous layer using a weight matrix and a bias vector. 
+For the $\ell$-th layer, these quantities are defined as 
+\[A^{(\ell-1)} \in \mathbb{R}^{r\times d_{\ell - 1}}\] 
+\[W^{(\ell)} \in \mathbb{R}^{d_{\ell -1} \times d_\ell}\]
+\[b^{(\ell)} \in \mathbb{R}^{1\times d_\ell}\]
+where $d_{\ell - 1}$ and $d_{\ell}$ represent the number of neurons in the 
+previous and current layers. 
+
+The affine transformation is computed as 
+\[Z^{(\ell)} = A^{(\ell-1)} W^{(\ell)} + b^{(\ell)} \in \mathbb{R}^{r \times d_\ell}.\]
+
+Then, we apply an activation function, $\sigma(x) = ReLU(x) = \max(0, x)$ to the affine 
+transformation to get the neurons used for the next layer. Thus, we have 
+\[A^{(\ell)} = \sigma(Z^{(\ell)}) \in \mathbb{R}^{r \times d_\ell}\]
+
+Let $L$ denote the output layer, with $d_L=K$ for $K$ classes. Unlike the hidden
+layers, the output layer does not apply ReLU. Its affine transformation produces
+the logits
+\[
+ Z^{(L)}=A^{(L-1)}W^{(L)}+b^{(L)}\in\mathbb{R}^{r\times K}.
+\]
+The bias row is added to each of the $r$ sample rows. During mini-batch training,
+$X$ contains the current batch, so $r$ is the number of samples in that batch,
+including a possibly smaller final batch.
+
+For sample $i$ and class $k$, define
+$s_{ik}=Z^{(L)}_{ik}-\max_{1\leq j\leq K}Z^{(L)}_{ij}$.
+The softmax probabilities and their logarithms are
+\[
+ p_{ik}=\frac{e^{s_{ik}}}{\sum_{j=1}^{K}e^{s_{ij}}},\qquad
+ \log p_{ik}=s_{ik}-\log\left(\sum_{j=1}^{K}e^{s_{ij}}\right).
+\]
+If $y_i$ is the true class of sample $i$, the mean cross-entropy objective is
+\[
+ J=-\frac{1}{r}\sum_{i=1}^{r}\log p_{i,y_i}.
+\]
+Class indices in these equations range from 1 to $K$; the code stores the same
+classes using indices 0 through $K-1$.
+Subtracting the row maximum leaves softmax probabilities unchanged while avoiding
+large positive exponential arguments. Prediction selects the largest log-probability.
+There is one output per class, including two outputs for binary tasks. For example,
+the Wine baseline has dimensions $13\to32\to3$, with weight matrices of sizes
+$13\times32$ and $32\times3$ and bias rows of shapes $1\times32$ and $1\times3$.
+
+\subsection{Gradient equations and parameter updates}
+Let $P=[p_{ik}]\in\mathbb{R}^{r\times K}$ and let
+$Y\in\mathbb{R}^{r\times K}$ contain the one-hot labels, with $Y_{ik}=1$ exactly
+when $k=y_i$. Define $D^{(\ell)}=\partial J/\partial Z^{(\ell)}$, which has shape
+$r\times d_\ell$. Combining softmax with mean cross-entropy gives
+\[
+ D^{(L)}=\frac{P-Y}{r}\in\mathbb{R}^{r\times K}.
+\]
+For $\ell=L,L-1,\ldots,1$, the weight and bias gradients are
+\[
+ \frac{\partial J}{\partial W^{(\ell)}}=(A^{(\ell-1)})^T D^{(\ell)}
+ \in\mathbb{R}^{d_{\ell-1}\times d_\ell},
+\]
+\[
+ \frac{\partial J}{\partial b^{(\ell)}}=\sum_{i=1}^{r}D^{(\ell)}_{i,:}
+ \in\mathbb{R}^{1\times d_\ell}.
+\]
+The bias gradient sums over samples because the same bias row contributes to
+every sample. No additional division by $r$ is needed: the output derivative
+already includes the averaging factor.
+
+For $\ell\geq2$, propagate the derivative to the preceding hidden layer:
+\[
+ D^{(\ell-1)}=\left(D^{(\ell)}(W^{(\ell)})^T\right)
+ \odot\mathbf{1}[Z^{(\ell-1)}>0]
+ \in\mathbb{R}^{r\times d_{\ell-1}}.
+\]
+Here $\odot$ denotes elementwise multiplication and the indicator is applied to
+each entry. For ReLU, testing $Z^{(\ell-1)}>0$ is equivalent to testing
+$A^{(\ell-1)}>0$. The derivative convention at a zero activation is zero.
+All gradients for a
+batch are computed before parameters are updated, so the recursion uses a consistent
+parameter state. With learning rate $\eta>0$, SGD applies
+\[
+ W^{(\ell)}\leftarrow W^{(\ell)}-\eta\frac{\partial J}{\partial W^{(\ell)}},\qquad
+ b^{(\ell)}\leftarrow b^{(\ell)}-\eta\frac{\partial J}{\partial b^{(\ell)}}.
+\]
+Initial weights are sampled from a zero-mean normal
+distribution with standard deviation $\sqrt{2/d_{\ell-1}}$; biases start at zero.
+
+The training procedure is summarized below.
+\begin{enumerate}
+\item Initialize the parameters and a seeded shuffle generator.
+\item At each epoch, permute the fitting rows and divide them into mini-batches.
+\item For each batch, compute the loss and all derivatives, then apply the SGD update.
+\item Evaluate the current model on fitting and validation data.
+\item Save the parameters when validation loss improves by more than $10^{-8}$.
+\item Stop at the epoch limit or after the specified patience without improvement;
+restore the saved parameters before final evaluation.
+\end{enumerate}
+The baseline uses no momentum, explicit weight penalty, or dropout. Validation
+checkpoint selection controls training duration, but does not guarantee freedom
+from overfitting.
+
+\subsection{Computational cost}
+For dense layers, a forward and backward pass on a batch has time complexity
+$O(r\sum_{\ell=1}^{L}d_{\ell-1}d_\ell)$, up to constant factors, where $r$ is the
+current batch's sample count. If the fitting set contains $N$ samples, the batch
+sample counts sum to $N$ over an epoch. The training updates therefore cost
+$O(N\sum_{\ell=1}^{L}d_{\ell-1}d_\ell)$ per epoch, with additional work for fitting
+and validation evaluation. The parameter
+count is $\sum_{\ell=1}^{L}(d_{\ell-1}+1)d_\ell$. Float64 parameter storage uses eight
+bytes per parameter. Training also requires gradients, cached activations, temporary
+arrays and a saved checkpoint. Parameter bytes alone consequently underestimate
+working memory. Total process memory additionally includes input data, Python and
+numerical-library overhead.
+
+\section{Codebase Explanation and Personal Reflection}
+
+To begin, I have obtained 10 benchmarks/datasets and uploaded them into 
+\texttt{data/raw}. Then, the script in \texttt{scripts/process\_benchmarks.py} 
+is used to process the benchmarks and setup the data in \texttt{data/processed}.
+
+The relevant directories of this project include the \texttt{data, results, scripts, src}, 
+and \texttt{test}. There also include README files which are mostly AI generated 
+to provide details of what the sub-directory contains. 
+
+\subsection{Main source files}
+\paragraph{\texttt{src/network.py}}
+
+This file contains the NeuralNetwork class, which contains initialization of a class object 
+and fundamental functions that make up a neural network. The functions contained 
+in the class are: \texttt{\_\_init\_\_, forward, loss\_and\_gradients, predict, save} and \texttt{load}.
+
+The initialization function describes how an neural network object is created in the program. 
+We gather the sizes from the data and store it into a list. 
+Then, the weights are randomly generated and all the biases are set to zero based on 
+the sizes in the network previously obtained. 
+
+The \texttt{forward} function returns the log probabilities and activations in the 
+neural networks using the affine transformation and activation functions described in 
+section 2.1. 
+
+The \texttt{loss\_and\_gradients} function calculates the objective and gradients 
+described in section 2.2. First, it calls forward to obtain predictions and activations.
+Then, it calculates the mean cross-entropy and moves backward through the layers
+to obtain the weight and bias gradients. These gradients are returned to the
+training function, which updates the parameters.
+
+The \texttt{predict} function selects the class with the largest log-probability in each sample row using 
+$\arg\underset{k}\max\log p_{ik}$.
+
+The \texttt{save} and \texttt{load} functions saves the learned parameters 
+and restores a saved network respectively. 
+
+\paragraph{\texttt{src/train.py}}
+
+This file contains the \texttt{train} function, which trains the neural network.
+
+For each epoch, we shuffle the fitting data and divide it into batches. Then, we
+obtain the gradients from the network and update the weights and biases using SGD.
+After each epoch, we evaluate the training and validation loss. The function keeps
+the weights with the lowest validation loss and stops when the epoch limit or
+patience is reached. It restores these weights and returns the training history
+and timing information.
+
+\paragraph{\texttt{src/data.py}}
+
+This file contains the \texttt{prepare} and \texttt{validation\_split} functions.
+
+The \texttt{validation\_split} function separates the outer training rows into fitting
+and validation sets. It uses subject groups for HAR, chronological order for Steel,
+and class-based splitting for the other datasets.
+
+The \texttt{prepare} function loads the saved train/test indices and reads the raw
+data. It calls validation\_split, then obtains the encoding, missing-value
+replacements, and scaling values from the fitting rows. It applies these
+transformations to the other sets and returns the feature and label arrays,
+preprocessing information, and row indices.
+
+\paragraph{\texttt{src/evaluate.py}}
+This file contains the \texttt{evaluate} and \texttt{confusion\_metrics} functions.
+
+The \texttt{evaluate} function processes the data in batches and compares predictions
+with the actual labels. It calculates the average loss and builds a confusion
+matrix, where rows are actual classes and columns are predicted classes.
+
+The \texttt{confusion\_metrics} function uses this matrix to calculate accuracy,
+per-class F1, and macro-F1. It returns these scores with the confusion matrix.
+
+\subsection{Data preparation and experiment scripts}
+\paragraph{\texttt{scripts/process\_benchmarks.py}}
+This file contains the functions used to read and prepare the benchmarks.
+
+The \texttt{load\_dataset} function reads the selected dataset and separates its
+features and labels. It returns a Dataset object containing the data, feature
+names, and information used to choose the split.
+
+The \texttt{encode\_features} function converts categorical values into one-hot
+columns and replaces missing numeric values with training medians. These values
+are obtained from the training rows and applied to the held-out rows. It returns
+the encoded arrays, feature names, and transformation information.
+
+\paragraph{\texttt{scripts/run\_benchmarks.py}}
+The \texttt{main} function reads the command-line settings and runs each selected
+benchmark. First, it prepares the data and creates a new neural network. Then,
+it calls the training and evaluation functions and saves the model and results.
+
+The \texttt{save\_predictions} function writes the test predictions into a CSV file.
+It processes the samples in batches and saves the predicted class, actual class,
+probability, and whether each prediction is correct.
+
+\paragraph{\texttt{scripts/report\_experiments.py}}
+This file contains the \texttt{main} function, which runs the additional experiments
+used in the report. It evaluates a nearest-centroid classifier and tests different
+network sizes, learning rates, and batch sizes on Wine. The Wine split stays fixed
+while three seeds change the initialization and batch order. It also performs the
+XOR and numerical-gradient checks and saves the measurements into a JSON file.
+
+\paragraph{\texttt{scripts/build\_report\_tables.py}}
+The \texttt{main} function reads the saved benchmark and supplementary results.
+Then, it creates the LaTeX files containing the result tables and correctness
+measurements without training the network again.
+
+The \texttt{table} function takes column headings and rows of values and returns
+a LaTeX table. This allows the recorded measurements to be inserted into the report.
+
+\subsection{Tests}
+\paragraph{\texttt{test/test\_fnn.py}}
+The \texttt{test\_gradients} function checks the gradients calculated by the network.
+It slightly increases and decreases each parameter to estimate the derivative
+numerically, then compares this value with the backpropagation result.
+
+The \texttt{test\_xor\_and\_serialization} function checks that the network can learn
+XOR. Then, it saves and loads the model and checks that the predictions remain
+the same.
+
+\paragraph{\texttt{scripts/test\_process\_benchmarks.py}}
+\begingroup\raggedright
+The \texttt{test\_\allowbreak train\_\allowbreak only\_\allowbreak imputation\_\allowbreak and\_\allowbreak unknown\_\allowbreak category} function checks
+that missing-value replacements and category encodings are learned from training
+rows only. It also checks that an unseen test category uses the unknown-category
+column.\par\endgroup
+
+The \texttt{test\_official\_and\_chronological\_splits} function checks the dataset
+splits. It verifies that official training/test boundaries are preserved and that
+chronological splitting places training rows before test rows.
+
+\subsection{How the pieces work together}
+First, we prepare the original datasets and save their training/test splits.
+The benchmark runner then calls data.py to create the fitting, validation, and test
+arrays. The fitting arrays are used to train the network, while validation selects
+the best weights. The test arrays are used to evaluate the selected model. Finally,
+the runner saves the results, and the table-generation script formats the recorded
+measurements for the report.
+
+\subsection{What I learned}
+
+I would like to credit ESE 577: Deep Learning Algorithms and Software 
+which I am taking concurrently in helping me understand this material. 
+Most of the methods, if not all can be accredited as applied 
+linear algebra. Working on this project has helped me understand the 
+dimensions of the variables used in forward propagation, backwards propagation 
+and training the neural network. Additionally, it has helped me 
+understand the iterative process of a neural network and how the 
+hidden layers with with forward propagation and backpropagation. 
+
+Next time, I would have like to used CUDA for this project as well. 
+
+\section{Data and Experimental Protocol}
+\subsection{Classification tasks}
+The datasets originate from the UCI Machine Learning Repository. The following
+list describes the actual prediction tasks used here, including project-specific
+adaptations rather than assuming every source has a standard classification target.
+\begin{enumerate}
+\item \textbf{Breast Cancer:} predict recurrence from nine categorical predictors,
+expanded into one-hot features~\cite{breast}.
+\item \textbf{Cervical Cancer:} predict the Biopsy outcome from risk-factor features.
+Other screening outcomes and the four diagnosis columns are excluded to avoid using
+those diagnostic results as predictors~\cite{cervical}.
+\item \textbf{Computer Hardware:} convert the original regression target PRP into
+four fixed bands: $\leq20$, $(20,100]$, $(100,200]$, and $>200$. Use six hardware
+predictors, excluding vendor, model, PRP and estimated performance. These results
+are for the adapted task, not the original regression benchmark~\cite{hardware}.
+\item \textbf{Contraceptive Method Choice:} predict the original three method classes
+from demographic predictors, with categorical codes one-hot encoded~\cite{cmc}.
+\item \textbf{Human Activity Recognition:} classify six activities using the supplied
+561 engineered smartphone-sensor features. Subject identifiers are used for splitting,
+not prediction~\cite{har}.
+\item \textbf{Japanese Vowels:} identify one of nine speakers from an utterance.
+Each sequence becomes 49 features: mean, population standard deviation, minimum
+and maximum for each of 12 coefficients, plus frame count. Temporal order is discarded~\cite{vowels}.
+\item \textbf{Poker Hand:} predict ten hand classes using five suit/rank pairs.
+Suits are categorical, ranks are numeric, and card positions are retained~\cite{poker}.
+\item \textbf{Steel Industry:} classify load type using contemporaneous measurements
+and calendar categories. Timestamp orders the rows but is excluded as a predictor.
+This is same-time classification, not future-load forecasting~\cite{steel}.
+\item \textbf{Wine:} predict one of three cultivars from 13 chemical predictors~\cite{wine}.
+\item \textbf{Wine Quality:} combine the red and white datasets, add wine color as a
+categorical feature, and treat the observed quality scores as seven classes rather
+than a regression or ordinal target~\cite{quality}.
+\end{enumerate}
+
+\subsection{Partitions and preprocessing}
+The experiments reuse the saved outer fitting/test boundaries. HAR, Japanese Vowels
+and Poker use their official train/test partitions; Steel uses a chronological
+80/20 division; the remaining datasets use approximately 80/20 stratified divisions.
+Per-class rounding can change the exact fraction. Within the outer training data,
+approximately 20\% is reserved for validation. HAR separates subjects, Steel reserves
+the latest training rows, and the other tasks use stratification. Singleton classes
+remain in the fitting subset.
+
+Learned transformations are refitted from the raw data on fitting rows only.
+Categorical vocabularies define one-hot columns, including a separate missing or
+unseen-category column. Numeric missing values are replaced with fitting medians;
+a completely missing fitting column uses zero. Numeric features are standardized
+using fitting means and population standard deviations; near-constant columns use
+scale one. One-hot columns are not standardized. The resulting transformations are
+applied unchanged to validation and test rows. This prevents validation and test
+values from determining the learned preprocessing parameters. Original duplicate
+rows are retained, so random row partitions do not guarantee duplicate isolation.
+
+Each benchmark receives a fresh network. The baseline configuration is fixed across
+all ten tasks, while input width and number of output classes depend on the dataset.
+Final test evaluation follows checkpoint selection. The later Wine parameter sweep
+holds the fitting/validation partition fixed and uses only validation metrics; it
+does not select settings using test outcomes.
+
+\subsection{Metrics and comparison classifiers}
+For a confusion matrix $C$ with actual classes in rows and predictions in columns,
+accuracy is $\sum_k C_{kk}/N$. Class $k$ has
+\[
+ F_{1,k}=\frac{2C_{kk}}{\sum_j C_{kj}+\sum_i C_{ik}},\qquad
+ \mathrm{macro\text{-}F1}=\frac{1}{K}\sum_k F_{1,k}.
+\]
+A zero denominator gives class F1 zero. Macro-F1 weights all configured classes
+equally, whereas accuracy weights examples equally. Cross-entropy additionally
+measures the probability assigned to the correct label, so it can distinguish
+models with identical accuracy.
+
+The majority baseline predicts the most frequent fitting label for every test row.
+Nearest centroid computes a mean feature vector $\mu_k$ for each class from fitting
+rows and predicts $\arg\min_k\|x-\mu_k\|_2^2$, without class priors. Both baselines
+use the same partitions as the FNN; the centroid comparison also uses the same
+transformed features. They provide simple reference methods, not an exhaustive
+comparison with tuned state-of-the-art classifiers.
+
+\section{Implementation Validation}
+\input{correctness}
+Finite differences test whether analytical derivatives match local changes in the
+loss. XOR checks whether repeated updates can learn a nonlinear relationship.
+These checks are complementary: a model may produce plausible predictions despite
+an incorrect derivative, while a derivative check alone does not demonstrate that
+the training loop can fit data. Serialization and split tests address additional
+failure modes that neither numerical gradients nor XOR would detect.
+
+\subsection{Worked forward and backward example}
+To begin, we use a neural network with two inputs, two hidden neurons, and two
+output neurons. We choose simple weights and biases so that the calculations can
+be shown directly. These values are used for this example only, rather than the
+random initialization used in training.
+
+\paragraph{1. Set the input and parameters.}
+We have one sample, so $r=1$, with
+\[
+ A^{(0)}=X=\begin{bmatrix}1&0\end{bmatrix},\qquad
+ Y=\begin{bmatrix}1&0\end{bmatrix},\qquad \eta=0.1.
+\]
+The correct class is the first output, which is class index 0 in the code. The
+one-hot label $Y$ places a 1 in this output position. The parameters are
+\[
+ W^{(1)}=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+ b^{(1)}=\begin{bmatrix}1&1\end{bmatrix},
+\]
+\[
+ W^{(2)}=\begin{bmatrix}0&0\\0&0\end{bmatrix},\qquad
+ b^{(2)}=\begin{bmatrix}0&0\end{bmatrix}.
+\]
+
+\paragraph{2. Calculate the hidden layer.}
+First, we apply the affine transformation from Section 2.1:
+\begin{align*}
+ Z^{(1)}&=A^{(0)}W^{(1)}+b^{(1)}\\
+ &=\begin{bmatrix}1&0\end{bmatrix}
+   \begin{bmatrix}1&0\\0&1\end{bmatrix}
+   +\begin{bmatrix}1&1\end{bmatrix}\\
+ &=\begin{bmatrix}1(1)+0(0)&1(0)+0(1)\end{bmatrix}
+   +\begin{bmatrix}1&1\end{bmatrix}
+ =\begin{bmatrix}2&1\end{bmatrix}.
+\end{align*}
+Then, we apply ReLU to each value:
+\[
+ A^{(1)}=\max(0,Z^{(1)})
+ =\begin{bmatrix}\max(0,2)&\max(0,1)\end{bmatrix}
+ =\begin{bmatrix}2&1\end{bmatrix}.
+\]
+Both values are positive, so the activation does not change them.
+
+\paragraph{3. Calculate the output probabilities.}
+Next, we use the hidden activations to obtain the output logits:
+\begin{align*}
+ Z^{(2)}&=A^{(1)}W^{(2)}+b^{(2)}\\
+ &=\begin{bmatrix}2&1\end{bmatrix}
+   \begin{bmatrix}0&0\\0&0\end{bmatrix}
+   +\begin{bmatrix}0&0\end{bmatrix}
+ =\begin{bmatrix}0&0\end{bmatrix}.
+\end{align*}
+There is no ReLU at the output layer. Subtracting the maximum logit gives
+$S=[0,0]$, and applying softmax gives
+\[
+ P=\begin{bmatrix}
+ \dfrac{e^0}{e^0+e^0}&\dfrac{e^0}{e^0+e^0}
+ \end{bmatrix}
+ =\begin{bmatrix}0.5&0.5\end{bmatrix}.
+\]
+Thus, both classes initially have the same predicted probability.
+
+\paragraph{4. Calculate the loss.}
+We take the negative log-probability of the correct class. Since there is only
+one sample, the mean cross-entropy is
+\[
+ J=-\frac{1}{1}\log(0.5)=\log 2\approx0.693147.
+\]
+
+\paragraph{5. Calculate the output-layer gradients.}
+Using the derivative from Section 2.2, we obtain
+\[
+ D^{(2)}=\frac{P-Y}{r}
+ =\frac{\begin{bmatrix}0.5&0.5\end{bmatrix}
+       -\begin{bmatrix}1&0\end{bmatrix}}{1}
+ =\begin{bmatrix}-0.5&0.5\end{bmatrix}.
+\]
+Then, the gradient for the output weights is
+\begin{align*}
+ \frac{\partial J}{\partial W^{(2)}}
+ &=(A^{(1)})^T D^{(2)}\\
+ &=\begin{bmatrix}2\\1\end{bmatrix}
+   \begin{bmatrix}-0.5&0.5\end{bmatrix}\\
+ &=\begin{bmatrix}2(-0.5)&2(0.5)\\1(-0.5)&1(0.5)\end{bmatrix}
+ =\begin{bmatrix}-1&1\\-0.5&0.5\end{bmatrix}.
+\end{align*}
+The bias gradient sums the rows of $D^{(2)}$. With one sample, this gives
+\[
+ \frac{\partial J}{\partial b^{(2)}}
+ =\begin{bmatrix}-0.5&0.5\end{bmatrix}.
+\]
+
+\paragraph{6. Calculate the hidden-layer gradients.}
+We move backward using the original output weights. Since both hidden
+preactivations are positive, the ReLU derivative is $[1,1]$:
+\begin{align*}
+ D^{(1)}&=\left(D^{(2)}(W^{(2)})^T\right)
+           \odot\mathbf{1}[Z^{(1)}>0]\\
+ &=\left(\begin{bmatrix}-0.5&0.5\end{bmatrix}
+          \begin{bmatrix}0&0\\0&0\end{bmatrix}\right)
+          \odot\begin{bmatrix}1&1\end{bmatrix}\\
+ &=\begin{bmatrix}0&0\end{bmatrix}.
+\end{align*}
+Therefore, the gradients for the first layer are
+\[
+ \frac{\partial J}{\partial W^{(1)}}
+ =(A^{(0)})^T D^{(1)}
+ =\begin{bmatrix}1\\0\end{bmatrix}\begin{bmatrix}0&0\end{bmatrix}
+ =\begin{bmatrix}0&0\\0&0\end{bmatrix},\qquad
+ \frac{\partial J}{\partial b^{(1)}}=\begin{bmatrix}0&0\end{bmatrix}.
+\]
+These gradients are zero because we chose zero output weights for this example.
+Hidden-layer gradients are not generally zero. We calculate all gradients before
+updating any weights.
+
+\paragraph{7. Update the weights and biases.}
+With learning rate $\eta=0.1$, we subtract each gradient multiplied by 0.1:
+\begin{align*}
+ W^{(2)}_{\mathrm{new}}
+ &=W^{(2)}-0.1\frac{\partial J}{\partial W^{(2)}}\\
+ &=\begin{bmatrix}0&0\\0&0\end{bmatrix}
+   -0.1\begin{bmatrix}-1&1\\-0.5&0.5\end{bmatrix}
+ =\begin{bmatrix}0.1&-0.1\\0.05&-0.05\end{bmatrix},\\
+ b^{(2)}_{\mathrm{new}}
+ &=\begin{bmatrix}0&0\end{bmatrix}
+   -0.1\begin{bmatrix}-0.5&0.5\end{bmatrix}
+ =\begin{bmatrix}0.05&-0.05\end{bmatrix}.
+\end{align*}
+The first-layer weights and biases remain unchanged because their gradients are zero.
+
+\paragraph{8. Check the result with another forward pass.}
+The hidden activation is still $[2,1]$. Using the updated output parameters,
+\begin{align*}
+ Z^{(2)}_{\mathrm{new}}
+ &=\begin{bmatrix}2&1\end{bmatrix}
+   \begin{bmatrix}0.1&-0.1\\0.05&-0.05\end{bmatrix}
+   +\begin{bmatrix}0.05&-0.05\end{bmatrix}\\
+ &=\begin{bmatrix}0.2+0.05+0.05&-0.2-0.05-0.05\end{bmatrix}
+ =\begin{bmatrix}0.3&-0.3\end{bmatrix}.
+\end{align*}
+Subtracting the maximum logit gives $S_{\mathrm{new}}=[0,-0.6]$, so
+\[
+ P_{\mathrm{new}}
+ =\begin{bmatrix}\dfrac{1}{1+e^{-0.6}}&\dfrac{e^{-0.6}}{1+e^{-0.6}}\end{bmatrix}
+ \approx\begin{bmatrix}0.645656&0.354344\end{bmatrix}.
+\]
+The new loss is
+\[
+ J_{\mathrm{new}}=\log(1+e^{-0.6})\approx0.437488.
+\]
+After one update, the correct-class probability increases from 0.5 to approximately
+0.645656, and the loss decreases from 0.693147 to 0.437488. This shows the effect of
+one forward and backward pass on this sample. The example is separate from the
+benchmark measurements and does not measure generalization.
+
+\section{Experimental Results}
+\input{results}
+
+\section{Discussion and Limitations}
+\subsection{Algorithm}
+The baseline FNN uses one hidden layer with 32 ReLU neurons and softmax outputs.
+We train it using backpropagation and mini-batch SGD, then restore the weights with
+the lowest validation loss. The same settings are used for all ten datasets, while
+the number of inputs and output classes changes for each task.
+
+\subsection{Dataset findings}
+\paragraph{Breast Cancer}
+This dataset uses categorical patient information to predict recurrence. The FNN
+reaches 68.42\% accuracy, below the 70.18\% majority baseline. It correctly identifies
+only one of 17 recurrence cases, showing weak performance on the minority class.
+
+\paragraph{Cervical Cancer}
+This dataset uses risk factors to predict the Biopsy outcome. The FNN reaches
+93.60\% accuracy but predicts every test sample as negative, missing all 11 positive
+cases. Its macro-F1 of 0.4835 shows why the high accuracy is misleading.
+
+\paragraph{Computer Hardware}
+This dataset uses six hardware measurements to predict four fixed performance
+bands. The FNN reaches 73.17\% accuracy but never predicts band 2, giving a macro-F1
+of 0.5218. Nearest centroid ties its accuracy and has a higher macro-F1 of 0.6445.
+
+\paragraph{Contraceptive Method Choice}
+This dataset uses demographic information to predict one of three method classes.
+The FNN reaches 53.56\% accuracy, above both the majority baseline (42.71\%) and
+nearest centroid (45.42\%). Errors remain across all three classes.
+
+\paragraph{Human Activity Recognition}
+This dataset uses 561 engineered smartphone-sensor features to classify six
+activities. The FNN reaches 93.59\% accuracy and 0.9348 macro-F1, showing strong
+performance across classes. The official test partition and separate validation
+subjects help assess performance on subjects outside the fitting subset.
+
+\paragraph{Japanese Vowels}
+This dataset identifies nine speakers from utterance summary features. The FNN
+correctly classifies 358 of 370 test utterances, giving 96.76\% accuracy and 0.9702
+macro-F1. The summaries work well on this split, although they discard temporal order.
+
+\paragraph{Poker Hand}
+This dataset uses card suits and ranks to predict ten hand classes. The FNN reaches
+56.41\% accuracy on one million test samples, above the 50.12\% majority baseline.
+However, its macro-F1 is only 0.1152, and classes 4 through 9 have no correct
+predictions. Most successful predictions belong to the two largest classes.
+
+\paragraph{Steel Industry}
+This dataset classifies load type using same-time measurements and calendar
+features. The FNN reaches 74.10\% accuracy and 0.6599 macro-F1. Light Load is
+recognized more reliably than Maximum and Medium Load, which are frequently
+confused. This experiment evaluates classification, not future-load forecasting.
+
+\paragraph{Wine}
+This dataset uses 13 chemical measurements to identify three cultivars. The FNN
+correctly classifies all 36 test samples. This is the strongest observed accuracy,
+but the small test set does not establish perfect generalization.
+
+\paragraph{Wine Quality}
+This dataset combines red and white wines and predicts seven quality-score classes.
+The FNN reaches 55.46\% accuracy and 0.2755 macro-F1. Most correct predictions are
+for scores 5, 6, and 7; scores 8 and 9 have no correct predictions. The model treats
+scores as separate classes rather than explicitly modeling their order.
+
+\subsection{Important findings and limitations}
+The FNN exceeds majority accuracy on eight datasets and nearest-centroid accuracy
+on eight. However, nearest centroid has higher macro-F1 on Breast Cancer, Cervical
+Cancer, and Computer Hardware. Thus, the preferred classifier depends on whether
+we prioritize overall accuracy or performance across classes.
+
+The Wine sweep shows that parameters can change validation loss even when accuracy
+stays the same. A learning rate of 0.003 gives mean loss 0.2296, compared with 0.0187
+at 0.03 and 0.0012 at 0.3. Wider layers also reduce loss. Smaller batches take longer
+and perform more updates per epoch, so their effects are not isolated from update
+count. These findings apply to three seeds on one small Wine validation split.
+
+Poker and Steel account for about 78\% of the 39.57-second baseline training total.
+Memory measurements describe array storage rather than peak process memory. The
+baseline uses one seed per dataset, random splits may share duplicate feature rows,
+and original hardware details were not fully recorded. The separately collected
+centroid timings do not support direct speedup claims. More seeds, imbalance-aware
+training, and documented timing and memory measurements would strengthen the study.
+
+\section*{AI Usage}
+\addcontentsline{toc}{section}{AI Usage}
+I reused the benchmarks from the previous induction decision tree project. 
+I kept the data processing files so that the codebase makes sense and 
+we would be able to reobtain the processed data if the data were lost. 
+
+Then, for assist in developing the feedforward neural network logic, I used 
+OpenAI's ChatGPT/Codex to explain conceptual processes in the neural network. 
+It helped me verify my code for the neural network logic. AI mostly helped me in 
+applying the neural network onto my data as well as presenting the data in a 
+clean and understandable format.  
+
+AI assistance also included drafting and revising report sections, including
+parts of the codebase explanation and worked example; modifying project code;
+adding prediction display and CSV export; and creating and running the supplementary
+nearest-centroid and Wine parameter experiments. It was also used to generate
+tables, check references, run tests, and compile the report. Numerical results are
+based on saved model outputs and executed experiments.
+
+\section{Conclusion}
+The project provides evidence that an FNN with explicit backpropagation can learn
+nonlinear relationships and perform useful classification across several different
+tasks. All 39 derivatives in the numerical fixture agree closely with finite
+differences, the XOR example reaches 100\% fitting accuracy, and the repository's
+9 tests pass. Across the ten benchmarks, the baseline improves on majority accuracy
+in eight cases and on nearest-centroid accuracy in eight cases. HAR and Japanese
+Vowels show strong results across classes, while the cancer, Poker and Wine Quality
+results demonstrate the limitations of accuracy under imbalance.
+
+The Wine sweep shows that learning rate, network size and batch size can change
+validation loss even when accuracy is unchanged. The runtime and storage measurements
+also show why a complete evaluation should report more than prediction accuracy.
+The main remaining experimental needs are broader repeated-seed evaluation,
+stronger comparisons, imbalance-aware training, and documented peak-memory and
+hardware measurements. The present findings support the tested implementation and
+experimental settings without claiming universal optimality.
+
+\begin{thebibliography}{99}
+\bibitem{dl} I. Goodfellow, Y. Bengio, and A. Courville. \emph{Deep Learning},
+Chapter 6: Deep Feedforward Networks. MIT Press, 2016.
+\url{https://www.deeplearningbook.org/contents/mlp.html}.
+\bibitem{numpy} NumPy contributors. \emph{NumPy documentation}.
+\url{https://numpy.org/doc/stable/}.
+\bibitem{breast} UCI Machine Learning Repository. \emph{Breast Cancer}.
+\url{https://archive.ics.uci.edu/dataset/14/breast+cancer}.
+\bibitem{cervical} UCI Machine Learning Repository. \emph{Cervical Cancer (Risk Factors)}.
+\url{https://archive.ics.uci.edu/dataset/383/cervical+cancer+risk+factors}.
+\bibitem{hardware} UCI Machine Learning Repository. \emph{Computer Hardware}.
+\url{https://archive.ics.uci.edu/dataset/29/computer+hardware}.
+\bibitem{cmc} UCI Machine Learning Repository. \emph{Contraceptive Method Choice}.
+\url{https://archive.ics.uci.edu/dataset/30/contraceptive+method+choice}.
+\bibitem{har} UCI Machine Learning Repository. \emph{Human Activity Recognition Using Smartphones}.
+\url{https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones}.
+\bibitem{vowels} UCI Machine Learning Repository. \emph{Japanese Vowels}.
+Dataset documentation distributed with the local raw files,
+\texttt{data/raw/benchmark6/JapaneseVowels.html} and
+\texttt{JapaneseVowels.data.html}.
+\bibitem{poker} UCI Machine Learning Repository. \emph{Poker Hand}.
+\url{https://archive.ics.uci.edu/dataset/158/poker+hand}.
+\bibitem{steel} UCI Machine Learning Repository. \emph{Steel Industry Energy Consumption}.
+\url{https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption}.
+\bibitem{wine} UCI Machine Learning Repository. \emph{Wine}.
+\url{https://archive.ics.uci.edu/dataset/109/wine}.
+\bibitem{quality} UCI Machine Learning Repository. \emph{Wine Quality}.
+\url{https://archive.ics.uci.edu/dataset/186/wine+quality}.
+\end{thebibliography}
+
+\appendix
+\section{Per-class Results and Confusion Matrices}
+The matrices below preserve the saved class ordering. Each row corresponds to an
+actual class and each column to a predicted class. Test support is the row sum;
+class F1 includes false positives as well as missed examples. The discussion above
+uses these results to distinguish widespread performance from majority-class success.
+\input{class_results}
+
+\end{document}
+

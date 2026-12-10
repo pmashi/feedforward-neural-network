@@ -1,0 +1,17 @@
+The main network's central finite-difference check uses architecture
+$3\to4\to3\to2$, initialization seed 7, five synthetic inputs from generator seed 4,
+labels $[0,1,1,0,1]$, and step $10^{-6}$.
+All 39 weight and bias derivatives were checked; the maximum absolute error was $1.08 \times 10^{-10}$.
+
+For XOR, a $2\to8\to2$ network (seed 42), full batches of four,
+learning rate 0.1 and 1500 epochs predicts $[0,1,1,0]$ for inputs
+$(0,0),(0,1),(1,0),(1,1)$, respectively. The fitting accuracy is 100\%
+and cross-entropy is 0.009349. The same four rows are intentionally used for fitting
+and validation in this correctness example; this is not a generalization estimate.
+
+All 9 remaining repository unit tests passed after removing the optional reference
+implementation: four main-network tests and five preprocessing tests. They cover numerical
+gradients, XOR fitting, checkpoint round-trip predictions, finite loss/gradients for
+extreme logits, validation boundaries, training-only imputation, unseen categories,
+official/chronological splits, reproducible stratification, and vowel sequence parsing.
+These checks provide evidence of correctness, not a proof for every possible input.

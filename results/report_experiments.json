@@ -1,0 +1,1546 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 1
+  },
+  "nearest_centroid": [
+    {
+      "benchmark": 1,
+      "name": "Breast cancer",
+      "accuracy": 0.6842105263157895,
+      "macro_f1": 0.5928571428571429,
+      "per_class_f1": [
+        0.7857142857142857,
+        0.4
+      ],
+      "confusion_matrix": [
+        [
+          33,
+          7
+        ],
+        [
+          11,
+          6
+        ]
+      ],
+      "fitting_seconds": 4.839999019168317e-05,
+      "test_seconds": 0.00015020000864751637
+    },
+    {
+      "benchmark": 2,
+      "name": "Cervical cancer risk factors",
+      "accuracy": 0.8546511627906976,
+      "macro_f1": 0.5568380913119654,
+      "per_class_f1": [
+        0.9201277955271565,
+        0.1935483870967742
+      ],
+      "confusion_matrix": [
+        [
+          144,
+          17
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "fitting_seconds": 7.020001066848636e-05,
+      "test_seconds": 9.549999958835542e-05
+    },
+    {
+      "benchmark": 3,
+      "name": "Computer hardware",
+      "accuracy": 0.7317073170731707,
+      "macro_f1": 0.6444805194805194,
+      "per_class_f1": [
+        0.36363636363636365,
+        0.8333333333333334,
+        0.7142857142857143,
+        0.6666666666666666
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          20,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          3
+        ]
+      ],
+      "fitting_seconds": 4.9299997044727206e-05,
+      "test_seconds": 7.169999298639596e-05
+    },
+    {
+      "benchmark": 4,
+      "name": "Contraceptive method choice",
+      "accuracy": 0.4542372881355932,
+      "macro_f1": 0.45093969211616275,
+      "per_class_f1": [
+        0.43333333333333335,
+        0.4126984126984127,
+        0.5067873303167421
+      ],
+      "confusion_matrix": [
+        [
+          39,
+          48,
+          39
+        ],
+        [
+          4,
+          39,
+          24
+        ],
+        [
+          11,
+          35,
+          56
+        ]
+      ],
+      "fitting_seconds": 9.509999654255807e-05,
+      "test_seconds": 9.730001329444349e-05
+    },
+    {
+      "benchmark": 5,
+      "name": "Human activity recognition",
+      "accuracy": 0.8204954190702409,
+      "macro_f1": 0.8092412498870384,
+      "per_class_f1": [
+        0.7645320197044335,
+        0.8340971585701191,
+        0.6498516320474778,
+        0.7944025834230355,
+        0.839332748024583,
+        0.9732313575525813
+      ],
+      "confusion_matrix": [
+        [
+          388,
+          79,
+          29,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          455,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          121,
+          80,
+          219,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          369,
+          118,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          53,
+          478,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          16,
+          11,
+          509
+        ]
+      ],
+      "fitting_seconds": 0.0063618999847676605,
+      "test_seconds": 0.008315699989907444
+    },
+    {
+      "benchmark": 6,
+      "name": "Japanese vowels",
+      "accuracy": 0.9594594594594594,
+      "macro_f1": 0.954996839019942,
+      "per_class_f1": [
+        0.9152542372881356,
+        0.9705882352941176,
+        0.9828571428571429,
+        0.9885057471264368,
+        0.9333333333333333,
+        1.0,
+        1.0,
+        0.9230769230769231,
+        0.8813559322033898
+      ],
+      "confusion_matrix": [
+        [
+          27,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          43,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          48,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          26
+        ]
+      ],
+      "fitting_seconds": 0.00018930001533590257,
+      "test_seconds": 0.0006576000014320016
+    },
+    {
+      "benchmark": 7,
+      "name": "Poker hand",
+      "accuracy": 0.020022,
+      "macro_f1": 0.014709198111031135,
+      "per_class_f1": [
+        0.03390453065674804,
+        0.024476029209925143,
+        0.04391131501108131,
+        0.024796389479690824,
+        0.011362650706913002,
+        0.006433004108032514,
+        0.0019451157997111357,
+        0.00022965012802994637,
+        1.3601278520180896e-05,
+        1.9694731659281143e-05
+      ],
+      "confusion_matrix": [
+        [
+          8769,
+          7774,
+          37986,
+          62681,
+          94989,
+          62768,
+          73241,
+          48167,
+          58607,
+          46227
+        ],
+        [
+          6270,
+          5341,
+          26404,
+          44524,
+          91018,
+          43405,
+          54589,
+          33661,
+          71787,
+          45499
+        ],
+        [
+          646,
+          528,
+          2546,
+          4396,
+          10609,
+          4058,
+          5468,
+          3581,
+          9943,
+          5847
+        ],
+        [
+          323,
+          193,
+          1071,
+          1673,
+          5100,
+          1427,
+          2203,
+          1199,
+          5075,
+          2857
+        ],
+        [
+          36,
+          36,
+          119,
+          203,
+          1179,
+          272,
+          324,
+          119,
+          982,
+          615
+        ],
+        [
+          3,
+          43,
+          139,
+          230,
+          378,
+          368,
+          382,
+          42,
+          210,
+          201
+        ],
+        [
+          16,
+          12,
+          61,
+          96,
+          318,
+          110,
+          134,
+          80,
+          345,
+          252
+        ],
+        [
+          4,
+          1,
+          13,
+          14,
+          41,
+          4,
+          15,
+          10,
+          83,
+          45
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          4,
+          1,
+          1,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "fitting_seconds": 0.0026055999915115535,
+      "test_seconds": 0.14267870000912808
+    },
+    {
+      "benchmark": 8,
+      "name": "Steel industry",
+      "accuracy": 0.613013698630137,
+      "macro_f1": 0.5641636648084072,
+      "per_class_f1": [
+        0.8131398013750955,
+        0.4841692350798543,
+        0.39518195797027167
+      ],
+      "confusion_matrix": [
+        [
+          2661,
+          210,
+          833
+        ],
+        [
+          142,
+          864,
+          410
+        ],
+        [
+          38,
+          1079,
+          771
+        ]
+      ],
+      "fitting_seconds": 0.0017050000024028122,
+      "test_seconds": 0.0007676999957766384
+    },
+    {
+      "benchmark": 9,
+      "name": "Wine",
+      "accuracy": 0.9444444444444444,
+      "macro_f1": 0.9440559440559441,
+      "per_class_f1": [
+        1.0,
+        0.9230769230769231,
+        0.9090909090909091
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "fitting_seconds": 5.4500007536262274e-05,
+      "test_seconds": 0.00015549999079667032
+    },
+    {
+      "benchmark": 10,
+      "name": "Wine quality",
+      "accuracy": 0.2846153846153846,
+      "macro_f1": 0.1822690574238111,
+      "per_class_f1": [
+        0.018518518518518517,
+        0.14814814814814814,
+        0.47182175622542594,
+        0.30495552731893266,
+        0.2037533512064343,
+        0.10646387832699619,
+        0.022222222222222223
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          3,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          16,
+          11,
+          10,
+          1,
+          0,
+          2
+        ],
+        [
+          46,
+          82,
+          180,
+          65,
+          31,
+          21,
+          3
+        ],
+        [
+          44,
+          66,
+          118,
+          120,
+          80,
+          109,
+          30
+        ],
+        [
+          8,
+          9,
+          19,
+          24,
+          38,
+          79,
+          39
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          7,
+          14,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "fitting_seconds": 0.000532899983227253,
+      "test_seconds": 0.0002381000085733831
+    }
+  ],
+  "sensitivity": [
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04515809999429621,
+      "validation": {
+        "loss": 0.023495288039863563,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04530789999989793,
+      "validation": {
+        "loss": 0.017469564620968176,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.045693399995798245,
+      "validation": {
+        "loss": 0.015109887670209918,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        8
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04087109997635707,
+      "validation": {
+        "loss": 0.03586851931951117,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        8
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.03685830000904389,
+      "validation": {
+        "loss": 0.02000300874024164,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        8
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.03704199998173863,
+      "validation": {
+        "loss": 0.05412685338004062,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        64
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.05023359999177046,
+      "validation": {
+        "loss": 0.01834121512872395,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        64
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.05564449998200871,
+      "validation": {
+        "loss": 0.00813392739921079,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        64
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.051265899994177744,
+      "validation": {
+        "loss": 0.006702804714910596,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32,
+        16
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.05362520000198856,
+      "validation": {
+        "loss": 0.017690234471077895,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32,
+        16
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.05578530000639148,
+      "validation": {
+        "loss": 0.010220805639298659,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32,
+        16
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.05726699999650009,
+      "validation": {
+        "loss": 0.008124412868711534,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04438549999031238,
+      "validation": {
+        "loss": 0.25901790411274206,
+        "accuracy": 0.9285714285714286,
+        "macro_f1": 0.9305555555555555,
+        "per_class_f1": [
+          0.875,
+          0.9166666666666666,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            7,
+            2,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04353259998606518,
+      "validation": {
+        "loss": 0.1679924490778683,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.003,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.056502499995986,
+      "validation": {
+        "loss": 0.2617306197643043,
+        "accuracy": 0.9642857142857143,
+        "macro_f1": 0.9665831244778613,
+        "per_class_f1": [
+          0.9473684210526315,
+          0.9523809523809523,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.3,
+      "batch_size": 64,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.04120599999441765,
+      "validation": {
+        "loss": 0.00213758794726262,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.3,
+      "batch_size": 64,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.040559699991717935,
+      "validation": {
+        "loss": 0.0007546374180581262,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.3,
+      "batch_size": 64,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.041861899982905015,
+      "validation": {
+        "loss": 0.0006747983280015514,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 16,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.08406210000975989,
+      "validation": {
+        "loss": 0.005356376763529613,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 16,
+      "seed": 42,
+      "best_epoch": 199,
+      "epochs_run": 200,
+      "training_seconds": 0.08282680000411347,
+      "validation": {
+        "loss": 0.002663224336903739,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 16,
+      "seed": 123,
+      "best_epoch": 198,
+      "epochs_run": 200,
+      "training_seconds": 0.08595940002123825,
+      "validation": {
+        "loss": 0.0022502355099025513,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 128,
+      "seed": 7,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.030357700015883893,
+      "validation": {
+        "loss": 0.05437947322332117,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 128,
+      "seed": 42,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.031360399996628985,
+      "validation": {
+        "loss": 0.03702155785842439,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "hidden": [
+        32
+      ],
+      "learning_rate": 0.03,
+      "batch_size": 128,
+      "seed": 123,
+      "best_epoch": 200,
+      "epochs_run": 200,
+      "training_seconds": 0.031945599999744445,
+      "validation": {
+        "loss": 0.040614439197293066,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class_f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      }
+    }
+  ],
+  "correctness": {
+    "xor": {
+      "loss": 0.009349058244806571,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_f1": [
+        1.0,
+        1.0
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "predictions": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "best_epoch": 1500,
+      "epochs_run": 1500,
+      "training_seconds": 0.14509639999596402
+    },
+    "gradient_check": {
+      "parameters": 39,
+      "max_absolute_error": 1.0830782288823865e-10,
+      "epsilon": 1e-06
+    }
+  }
+}

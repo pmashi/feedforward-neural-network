@@ -1,0 +1,139 @@
+\subsection{Datasets and saved experiment configuration}
+
+\begin{longtable}{lllllll}
+\hline
+ID & Dataset & Inputs & Classes & Fit & Val. & Test \\ \hline
+\endhead
+1 & Breast cancer & 49 & 2 & 183 & 46 & 57 \\
+2 & Cervical cancer risk factors & 28 & 2 & 549 & 137 & 172 \\
+3 & Computer hardware & 6 & 4 & 135 & 33 & 41 \\
+4 & Contraceptive method choice & 31 & 3 & 942 & 236 & 295 \\
+5 & Human activity recognition & 561 & 6 & 5800 & 1552 & 2947 \\
+6 & Japanese vowels & 49 & 9 & 216 & 54 & 370 \\
+7 & Poker hand & 30 & 10 & 20007 & 5003 & 1000000 \\
+8 & Steel industry & 18 & 3 & 22425 & 5607 & 7008 \\
+9 & Wine & 13 & 3 & 114 & 28 & 36 \\
+10 & Wine quality & 14 & 7 & 4156 & 1041 & 1300 \\
+\hline
+\end{longtable}
+
+
+The saved baseline uses one 32-unit ReLU hidden layer, softmax outputs,
+mini-batch SGD, learning rate 0.03, batch size 64, seed 42, at most 200 epochs,
+and patience 25. The checkpoint with the lowest validation cross-entropy is restored.
+Computation is float64 with float32 input storage. The saved environment is Python
+3.12.10, NumPy 2.5.2, Windows 11. The CPU model, installed RAM and effective BLAS
+thread count were not recorded for the original run; its timings cannot establish
+hardware-independent speed. These are single-seed test results.
+
+\subsection{Held-out classification results}
+
+\begin{longtable}{llllll}
+\hline
+ID & Accuracy (\%) & Macro-F1 & Loss & Majority (\%) & $\Delta$ (pp) \\ \hline
+\endhead
+1 & 68.42 & 0.4543 & 0.6162 & 70.18 & -1.75 \\
+2 & 93.60 & 0.4835 & 0.3424 & 93.60 & +0.00 \\
+3 & 73.17 & 0.5218 & 0.7173 & 58.54 & +14.63 \\
+4 & 53.56 & 0.4979 & 0.9324 & 42.71 & +10.85 \\
+5 & 93.59 & 0.9348 & 0.1711 & 18.22 & +75.36 \\
+6 & 96.76 & 0.9702 & 0.1253 & 8.38 & +88.38 \\
+7 & 56.41 & 0.1152 & 0.9321 & 50.12 & +6.29 \\
+8 & 74.10 & 0.6599 & 0.6119 & 52.85 & +21.25 \\
+9 & 100.00 & 1.0000 & 0.0412 & 38.89 & +61.11 \\
+10 & 55.46 & 0.2755 & 1.0325 & 43.62 & +11.85 \\
+\hline
+\end{longtable}
+
+
+The FNN exceeds majority accuracy on eight benchmarks, ties it on cervical
+cancer, and falls below it on breast cancer. Wine achieves 36 correct predictions out
+of 36 test cases; this small test set does not establish perfect generalization.
+Cervical cancer has 93.60\% accuracy but macro-F1 0.4835, while Poker has 56.41\%
+accuracy and macro-F1 0.1152. The class-level results below expose the imbalance
+hidden by aggregate accuracy. No confidence intervals or significance claims are made.
+
+\subsection{Execution time and memory storage}
+
+\begin{longtable}{lllllll}
+\hline
+ID & Best/run epochs & Prep. (s) & Train (s) & Test (s) & Data (MiB) & Model (KiB) \\ \hline
+\endhead
+1 & 19/44 & 0.0296 & 0.0158 & 0.0001 & 0.0556 & 13.016 \\
+2 & 181/200 & 0.0188 & 0.1456 & 0.0001 & 0.0982 & 7.766 \\
+3 & 30/55 & 0.0034 & 0.0149 & 0.0000 & 0.0064 & 2.781 \\
+4 & 61/86 & 0.0108 & 0.1309 & 0.0001 & 0.1854 & 8.773 \\
+5 & 37/62 & 3.0961 & 4.9673 & 0.0123 & 22.1189 & 142.047 \\
+6 & 200/200 & 0.1033 & 0.2496 & 0.0006 & 0.1245 & 14.820 \\
+7 & 199/200 & 6.9640 & 16.0524 & 0.7044 & 125.1233 & 10.328 \\
+8 & 190/200 & 0.9036 & 14.8005 & 0.0033 & 2.6733 & 5.523 \\
+9 & 200/200 & 0.0099 & 0.1263 & 0.0001 & 0.0102 & 4.273 \\
+10 & 186/200 & 0.1294 & 3.0709 & 0.0007 & 0.3965 & 5.555 \\
+\hline
+\end{longtable}
+
+
+Total recorded training time across the ten runs is 39.5743 seconds. 
+Training includes epoch-level fitting and validation evaluation, but excludes preparation
+and final test evaluation. Times are single wall-clock observations. Data storage sums
+the six feature/label arrays; model storage sums weights and biases. These figures
+exclude intermediate activations, gradients, interpreter and library overhead, and
+are \textbf{not peak process memory}. One MiB is $2^{20}$ bytes; one KiB is $2^{10}$ bytes.
+
+\subsection{Comparison with a nearest-centroid classifier}
+
+A second classifier computes each class's mean feature vector from the same
+fitting rows and predicts the closest centroid in squared Euclidean distance.
+It uses identical seed-42 partitions and fitting-only preprocessing, no class priors,
+and batched test evaluation. The new CPU experiments force one BLAS thread.
+Timing comparisons to the historical FNN run are descriptive because they were
+collected separately. Majority prediction remains an additional baseline.
+
+\begin{longtable}{llllll}
+\hline
+ID & FNN acc. (\%) & Centroid acc. (\%) & Centroid F1 & Fit (s) & Test (s) \\ \hline
+\endhead
+1 & 68.42 & 68.42 & 0.5929 & 0.0000 & 0.0002 \\
+2 & 93.60 & 85.47 & 0.5568 & 0.0001 & 0.0001 \\
+3 & 73.17 & 73.17 & 0.6445 & 0.0000 & 0.0001 \\
+4 & 53.56 & 45.42 & 0.4509 & 0.0001 & 0.0001 \\
+5 & 93.59 & 82.05 & 0.8092 & 0.0064 & 0.0083 \\
+6 & 96.76 & 95.95 & 0.9550 & 0.0002 & 0.0007 \\
+7 & 56.41 & 2.00 & 0.0147 & 0.0026 & 0.1427 \\
+8 & 74.10 & 61.30 & 0.5642 & 0.0017 & 0.0008 \\
+9 & 100.00 & 94.44 & 0.9441 & 0.0001 & 0.0002 \\
+10 & 55.46 & 28.46 & 0.1823 & 0.0005 & 0.0002 \\
+\hline
+\end{longtable}
+
+
+The FNN has higher test accuracy than nearest centroid on 8 of ten datasets. This comparison supports conclusions about these two implementations and partitions only.
+
+\subsection{Controlled parameter sensitivity on Wine}
+
+The fitting/validation partition and preprocessing are fixed at split seed 42
+(114 fitting and 28 validation examples). Seeds 7, 42, and 123 vary initialization
+and batch order only. Each setting retains the 200-epoch limit and patience 25.
+Only the indicated parameter differs from the [32], 0.03, 64 reference setting.
+The test partition is not evaluated in this sweep. Values show mean and sample
+standard deviation across three seeds; they are not confidence intervals.
+Validation accuracy has coarse resolution because the validation set is small.
+
+\begin{longtable}{llllll}
+\hline
+Hidden & Rate & Batch & Val. acc. (\%) & Val. loss & Mean train (s) \\ \hline
+\endhead
+{[32]} & 0.03 & 64 & $100.00 \pm 0.00$ & $0.0187 \pm 0.0043$ & 0.0454 \\
+{[8]} & 0.03 & 64 & $100.00 \pm 0.00$ & $0.0367 \pm 0.0171$ & 0.0383 \\
+{[64]} & 0.03 & 64 & $100.00 \pm 0.00$ & $0.0111 \pm 0.0063$ & 0.0524 \\
+{[32, 16]} & 0.03 & 64 & $100.00 \pm 0.00$ & $0.0120 \pm 0.0050$ & 0.0556 \\
+{[32]} & 0.003 & 64 & $96.43 \pm 3.57$ & $0.2296 \pm 0.0534$ & 0.0481 \\
+{[32]} & 0.3 & 64 & $100.00 \pm 0.00$ & $0.0012 \pm 0.0008$ & 0.0412 \\
+{[32]} & 0.03 & 16 & $100.00 \pm 0.00$ & $0.0034 \pm 0.0017$ & 0.0843 \\
+{[32]} & 0.03 & 128 & $100.00 \pm 0.00$ & $0.0440 \pm 0.0092$ & 0.0312 \\
+\hline
+\end{longtable}
+
+
+This sweep measures sensitivity on one small dataset, not universal optimal
+settings. Neither the baseline test scores nor the other nine datasets were retuned.

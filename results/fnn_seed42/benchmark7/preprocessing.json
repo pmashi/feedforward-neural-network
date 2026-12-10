@@ -1,0 +1,201 @@
+{
+  "feature_names": [
+    "card_1_suit=1",
+    "card_1_suit=2",
+    "card_1_suit=3",
+    "card_1_suit=4",
+    "card_1_suit=<missing_or_unknown>",
+    "card_1_rank",
+    "card_2_suit=1",
+    "card_2_suit=2",
+    "card_2_suit=3",
+    "card_2_suit=4",
+    "card_2_suit=<missing_or_unknown>",
+    "card_2_rank",
+    "card_3_suit=1",
+    "card_3_suit=2",
+    "card_3_suit=3",
+    "card_3_suit=4",
+    "card_3_suit=<missing_or_unknown>",
+    "card_3_rank",
+    "card_4_suit=1",
+    "card_4_suit=2",
+    "card_4_suit=3",
+    "card_4_suit=4",
+    "card_4_suit=<missing_or_unknown>",
+    "card_4_rank",
+    "card_5_suit=1",
+    "card_5_suit=2",
+    "card_5_suit=3",
+    "card_5_suit=4",
+    "card_5_suit=<missing_or_unknown>",
+    "card_5_rank"
+  ],
+  "transformations": [
+    {
+      "feature": "card_1_suit",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "card_1_rank",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "card_2_suit",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "card_2_rank",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "card_3_suit",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "card_3_rank",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "card_4_suit",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "card_4_rank",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    },
+    {
+      "feature": "card_5_suit",
+      "kind": "one_hot",
+      "categories": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "unknown_policy": "dedicated missing_or_unknown column"
+    },
+    {
+      "feature": "card_5_rank",
+      "kind": "numeric",
+      "imputation_median": 7.0,
+      "all_training_values_missing": false
+    }
+  ],
+  "mean": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.985605038236617,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7.01084620382866,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    7.015844454440946,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.959514170040486,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.982056280301895
+  ],
+  "scale": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.748276318679587,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.7754262638108487,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.738730603843004,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.7528830088452407,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.7301016246056835
+  ],
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "notes": [
+    "Suits are categorical; ranks are ordered numeric values. Original card positions are retained."
+  ],
+  "validation_split": "stratified"
+}
