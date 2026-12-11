@@ -9,6 +9,7 @@ from src.evaluate import evaluate
 
 
 class NetworkTests(unittest.TestCase):
+    # check backpropagation against a numerical derivative for every parameter
     def test_gradients(self):
         model = NeuralNetwork([3, 4, 3, 2], seed=7)
         X = np.random.default_rng(4).normal(size=(5, 3))
@@ -17,13 +18,16 @@ class NetworkTests(unittest.TestCase):
         for parameter, gradient in zip(model.weights + model.biases, dw + db):
             for index in np.ndindex(parameter.shape):
                 original = parameter[index]
+                # measure how the loss changes just above and below this parameter value
                 parameter[index] = original + 1e-6
                 plus = model.loss_and_gradients(X, y)[0]
                 parameter[index] = original - 1e-6
                 minus = model.loss_and_gradients(X, y)[0]
+                # restore the original parameter before comparing the derivatives
                 parameter[index] = original
                 self.assertAlmostEqual(gradient[index], (plus - minus) / 2e-6, places=6)
 
+    # check nonlinear learning and whether saving/loading preserves predictions
     def test_xor_and_serialization(self):
         X = np.array([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
         y = np.array([0, 1, 1, 0])
@@ -32,11 +36,13 @@ class NetworkTests(unittest.TestCase):
         train(model, X, y, X, y, epochs=1500, batch_size=4, learning_rate=0.1, patience=1500)
         self.assertEqual(evaluate(model, X, y)["accuracy"], 1.0)
         self.assertLess(evaluate(model, X, y)["loss"], 0.02)
+        # use a temporary checkpoint so the test does not overwrite saved experiments
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "model.npz"
             model.save(path)
             np.testing.assert_array_equal(model.predict(X), NeuralNetwork.load(path).predict(X))
 
+    # check that extreme logits still produce finite loss and gradients
     def test_stable_loss(self):
         model = NeuralNetwork([2, 2, 2])
         model.biases[-1][:] = [10000, -10000]
@@ -44,6 +50,7 @@ class NetworkTests(unittest.TestCase):
         self.assertTrue(np.isfinite(loss))
         self.assertTrue(all(np.isfinite(a).all() for a in dw + db))
 
+    # check subject separation, time order, and disjoint complete partitions
     def test_validation_boundaries(self):
         indices = np.arange(20)
         y = indices % 2

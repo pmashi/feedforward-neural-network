@@ -10,6 +10,7 @@ from process_benchmarks import Dataset, ROOT, encode_features, load_dataset, spl
 class PreprocessingTests(unittest.TestCase):
     """Check preprocessing invariants using small fixtures and the vowel files."""
 
+    # check that held-out values do not change the fitted transformations
     def test_train_only_imputation_and_unknown_category(self):
         """Test-only values must not affect medians or the category vocabulary."""
         # Only the first two rows are training data. The test-only 999 must not
@@ -23,12 +24,14 @@ class PreprocessingTests(unittest.TestCase):
         np.testing.assert_array_equal(train[:, -1], [0, 0])
         self.assertEqual(len(names), 4)
 
+    # check the zero fallback when the fitting column has no observed values
     def test_all_missing_numeric_fallback(self):
         """An empty training column uses zero without borrowing a test value."""
         train, test, _, _ = encode_features(np.array([["?"], ["5"]]), ["x"], set(), np.array([0]), np.array([1]))
         self.assertEqual(train[0, 0], 0)
         self.assertEqual(test[0, 0], 5)
 
+    # check row coverage, class retention, and repeatability with the same seed
     def test_stratification_is_disjoint_complete_and_repeatable(self):
         """Every row appears once, rare classes stay trainable, and seeds repeat."""
         dataset = Dataset("test", np.zeros((11, 1)), np.array(["a"] * 5 + ["b"] * 5 + ["rare"]), ["x"])
@@ -39,6 +42,7 @@ class PreprocessingTests(unittest.TestCase):
         self.assertEqual(set(dataset.y[test]), {"a", "b"})
         np.testing.assert_array_equal(train, split_indices(dataset, 0.2, 42)[0])
 
+    # check official boundaries and time-ordered partitions
     def test_official_and_chronological_splits(self):
         """Honor official boundaries first, then chronological ordering if requested."""
         dataset = Dataset("test", np.zeros((10, 1)), np.array(["a"] * 10), ["x"], train_size=6)
@@ -52,6 +56,7 @@ class PreprocessingTests(unittest.TestCase):
         self.assertLess(train.max(), test.min())
         self.assertEqual(method, "chronological")
 
+    # check the number of recordings, features, and speaker labels
     def test_vowel_utterances_and_speaker_labels(self):
         """Check real sequence parsing against the supplied speaker counts."""
         dataset = load_dataset(6, ROOT / "data" / "raw", [20, 100, 200])

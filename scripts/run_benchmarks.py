@@ -20,12 +20,15 @@ from src.train import train
 from src.evaluate import evaluate, confusion_metrics
 
 
+# save settings or measurements in a readable JSON file
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
+# save all test predictions using the original class labels
 def save_predictions(path, model, X, y, classes, test_indices):
     """Stream every test prediction to CSV without holding all scores in memory."""
+    # create a new file and refuse to overwrite existing predictions
     with path.open("x", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(["test_row", "source_row", "predicted_class", "actual_class",
@@ -35,11 +38,13 @@ def save_predictions(path, model, X, y, classes, test_indices):
             predictions = log_probs.argmax(axis=1)
             for offset, prediction in enumerate(predictions):
                 row = start + offset
+                # save row numbers, class labels, predicted-class probability, and correctness
                 writer.writerow([row + 1, int(test_indices[row]), classes[prediction],
                                  classes[y[row]], float(np.exp(log_probs[offset, prediction])),
                                  bool(prediction == y[row])])
 
 
+# print a small preview of predictions in the terminal
 def print_predictions(model, X, y, classes, test_indices, count):
     """Show original class labels for a bounded preview of held-out predictions."""
     count = min(count, len(y))
@@ -55,6 +60,7 @@ def print_predictions(model, X, y, classes, test_indices, count):
         predictions = log_probs.argmax(axis=1)
         for offset, prediction in enumerate(predictions):
             row = start + offset
+            # convert the selected log-probability back to a probability
             probability = np.exp(log_probs[offset, prediction])
             print(f"{row + 1:>8}  {int(test_indices[row]):>10}  "
                   f"{str(classes[prediction]):<{width}}  {str(classes[y[row]]):<{width}}  "
@@ -63,6 +69,7 @@ def print_predictions(model, X, y, classes, test_indices, count):
     print("softmax score for its predicted class, not a guarantee of correctness.\n", flush=True)
 
 
+# read settings, run each benchmark, and save the results
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmarks", type=int, nargs="+", choices=range(1, 11), default=list(range(1, 11)))
@@ -76,6 +83,7 @@ def main():
     parser.add_argument("--prediction-rows", type=int, default=10,
                         help="Print the first N test predictions per benchmark (default: 10; 0 hides them)")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "results" / "fnn_seed42")
+    # check the command-line values before starting an experiment
     args = parser.parse_args()
     if args.prediction_rows < 0:
         parser.error("--prediction-rows must be nonnegative")
@@ -85,19 +93,25 @@ def main():
     summary = []
     for number in sorted(set(args.benchmarks)):
         destination = args.output_dir / f"benchmark{number}"
+        # keep previous experiments safe by requiring a new output folder
         if destination.exists():
             raise FileExistsError(f"Refusing to overwrite {destination}; select a new --output-dir")
         print(f"benchmark{number}: preparing data...", flush=True)
         start = time.perf_counter()
+        # prepare features, labels, transformations, and split indices
         arrays, preprocessing, splits, name = prepare(ROOT, number, args.seed, args.validation_fraction)
         X, y, Xv, yv, Xt, yt = arrays
         preparation_seconds = time.perf_counter() - start
+        # create fresh weights with the correct input width and class count
         model = NeuralNetwork([X.shape[1], *args.hidden, len(preprocessing["classes"])], args.seed)
+        # train on fitting rows and select weights using validation loss
         history, timings = train(model, X, y, Xv, yv, args.epochs, args.batch_size,
                                   args.learning_rate, args.patience, args.seed)
         start = time.perf_counter()
+        # evaluate the selected model on the full test set
         metrics = evaluate(model, Xt, yt)
         metrics["test_evaluation_seconds"] = time.perf_counter() - start
+        # compare against always predicting the most common fitting label
         majority = int(np.bincount(y).argmax())
         cm = np.zeros((model.sizes[-1], model.sizes[-1]), dtype=np.int64)
         cm[:, majority] = np.bincount(yt, minlength=model.sizes[-1])
@@ -107,6 +121,7 @@ def main():
                         "data_array_bytes": sum(a.nbytes for a in arrays),
                         "model_parameter_bytes": sum(a.nbytes for a in model.weights + model.biases),
                         "memory_note": "Array storage only; not peak process memory"})
+        # save the selected model and the information needed to reproduce its inputs
         destination.mkdir()
         model.save(destination / "model.npz")
         np.savez_compressed(destination / "splits.npz", **splits)
@@ -118,6 +133,7 @@ def main():
                   "train_rows": len(y), "validation_rows": len(yv), "test_rows": len(yt),
                   "optimizer": "mini-batch SGD", "dtype": "float64 computation, float32 input storage"}
         write_json(destination / "config.json", config)
+        # save one row per epoch for checking how training progressed
         with (destination / "history.csv").open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=list(history[0]))
             writer.writeheader()
@@ -125,6 +141,7 @@ def main():
         prediction_path = destination / "predictions.csv"
         save_predictions(prediction_path, model, Xt, yt, preprocessing["classes"],
                          splits["test_indices"])
+        # collect the main scores across all completed benchmarks
         summary.append({"benchmark": number, "name": name, "accuracy": metrics["accuracy"],
                         "macro_f1": metrics["macro_f1"],
                         "baseline_accuracy": metrics["majority_baseline"]["accuracy"],

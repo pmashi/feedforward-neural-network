@@ -38,17 +38,19 @@ class NeuralNetwork:
             sum = activations[-1] @ W + b
             activations.append(np.maximum(0, sum))
 
-        # final output layer 
+        # compute log probs 
         logits = activations[-1] @ self.weights[-1] + self.biases[-1]    
         shifted = logits - logits.max(axis=1, keepdims=True)
         log_probs = shifted - np.log(np.exp(shifted).sum(axis=1, keepdims=True))
 
         return log_probs, activations
 
-    # return the loss value and gradients     
+    # return the loss value and gradients, but does not update weights or biases  
     def loss_and_gradients(self, X, y): 
         # call the forward function for the log probs and activations
         log_probs, activations = self.forward(X)
+
+        #compute mean cross-entropy
         loss = -log_probs[np.arange(len(y)), y].mean()
         # compute gradient
         delta = np.exp(log_probs)
@@ -57,6 +59,7 @@ class NeuralNetwork:
 
         dw, db = [None] * len(self.weights), [None] * len(self.biases)
 
+        # iterate in reverse order for backprop 
         for i in reversed(range(len(self.weights))):
             dw[i] = activations[i].T @ delta
             db[i] = delta.sum(axis=0)

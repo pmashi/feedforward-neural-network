@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'report'
 
 
+# escape special characters so labels print correctly in LaTeX
 def escape(value):
     return str(value).replace('_', r'\_').replace('&', r'\&').replace('%', r'\%')
 
 
+# convert column headings and rows into a LaTeX table
 def table(headers, rows):
     return ('\\begin{longtable}{' + 'l' * len(headers) + '}\n\\hline\n' +
             ' & '.join(headers) + r' \\ \hline' + '\n\\endhead\n' +
@@ -19,9 +21,11 @@ def table(headers, rows):
             '\n\\hline\n\\end{longtable}\n')
 
 
+# read saved measurements and write the report tables
 def main():
     OUT.mkdir(exist_ok=True)
     records = []
+    # load settings, metrics, and class information for each benchmark
     for n in range(1, 11):
         folder = ROOT / 'results' / 'fnn_seed42' / f'benchmark{n}'
         records.append(tuple(json.loads((folder / f'{key}.json').read_text())
@@ -84,10 +88,12 @@ Only the indicated parameter differs from the [32], 0.03, 64 reference setting.
 The test partition is not evaluated in this sweep. Values show mean and sample
 standard deviation across three seeds; they are not confidence intervals.
 Validation accuracy has coarse resolution because the validation set is small.''')
+    # group repeated seeds that use the same network, rate, and batch size
     grouped = defaultdict(list)
     for r in extra['sensitivity']:
         grouped[(tuple(r['hidden']), r['learning_rate'], r['batch_size'])].append(r)
     rows = []
+    # calculate the mean and sample standard deviation across seeds
     for (hidden, rate, batch), runs in grouped.items():
         acc = [r['validation']['accuracy']*100 for r in runs]
         loss = [r['validation']['loss'] for r in runs]
@@ -98,8 +104,10 @@ Validation accuracy has coarse resolution because the validation set is small.''
     sections.append(table(['Hidden', 'Rate', 'Batch', r'Val. acc. (\%)', 'Val. loss', 'Mean train (s)'], rows))
     sections.append(r'''This sweep measures sensitivity on one small dataset, not universal optimal
 settings. Neither the baseline test scores nor the other nine datasets were retuned.''')
+    # save the overall benchmark and parameter-comparison tables
     (OUT / 'results.tex').write_text('\n\n'.join(sections)+'\n', encoding='utf-8')
     detail = []
+    # show each dataset separately with class labels and its confusion matrix
     for c, m, p in records:
         detail.append(r'\subsection{' + escape(c['name']) + '}')
         detail.append('Class indices follow this order: ' + ', '.join(f'{i}: {escape(label)}' for i, label in enumerate(p['classes'])) + '.')
@@ -110,6 +118,7 @@ settings. Neither the baseline test scores nor the other nine datasets were retu
         detail.append(r'\noindent Confusion matrix (rows actual, columns predicted):')
         detail.append(r'\[\begin{bmatrix}' + '\n' + '\\\\\n'.join(' & '.join(map(str, row)) for row in cm) + '\n' + r'\end{bmatrix}\]')
     (OUT / 'class_results.tex').write_text('\n\n'.join(detail)+'\n', encoding='utf-8')
+    # insert the saved XOR and gradient-check measurements into the report
     xor = extra['correctness']['xor']
     grad = extra['correctness']['gradient_check']
     (OUT / 'correctness.tex').write_text(r'''The main network's central finite-difference check uses architecture

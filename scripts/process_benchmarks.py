@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MISSING = {"", "?"}
 
 
+# store each dataset in the same structure before preprocessing
 @dataclass
 class Dataset:
     """Common representation used by all dataset loaders before encoding.
@@ -44,6 +45,7 @@ class Dataset:
     groups: np.ndarray | None = None
 
 
+# read tabular cells and check that each row has the expected columns
 def read_csv(path: Path, header: bool = False, delimiter: str = ","):
     """Return optional column names and a rectangular array of string cells.
 
@@ -61,6 +63,7 @@ def read_csv(path: Path, header: bool = False, delimiter: str = ","):
     return names, np.asarray(rows)
 
 
+# turn each variable-length recording into one fixed-size feature row
 def load_vowels(folder: Path) -> Dataset:
     """Convert variable-length utterances into 49 features and speaker labels.
 
@@ -97,6 +100,7 @@ def load_vowels(folder: Path) -> Dataset:
                        "Each coefficient is summarized by mean, population standard deviation, minimum and maximum; frame count is included. Temporal order is lost."])
 
 
+# select the loader and separate predictors from the target label
 def load_dataset(number: int, root: Path, hardware_bins: list[float]) -> Dataset:
     """Read one benchmark from root and separate its predictors from its target.
 
@@ -189,6 +193,7 @@ def load_dataset(number: int, root: Path, hardware_bins: list[float]) -> Dataset
     raise ValueError(f"Unknown benchmark: {number}")
 
 
+# choose training and test row numbers without losing feature-label alignment
 def split_indices(dataset: Dataset, test_fraction: float, seed: int):
     """Return training indices, test indices and the name of the split method.
 
@@ -214,6 +219,7 @@ def split_indices(dataset: Dataset, test_fraction: float, seed: int):
     return rng.permutation(train).astype(int), rng.permutation(test).astype(int), "stratified"
 
 
+# learn numeric replacements and one-hot columns from training rows
 def encode_features(X, features, categorical, train, test):
     """Fit transformations on training rows and apply them to both partitions.
 
@@ -255,6 +261,7 @@ def encode_features(X, features, categorical, train, test):
     return np.column_stack(train_columns), np.column_stack(test_columns), output_names, transforms
 
 
+# connect loading, splitting, encoding, and saving for one dataset
 def process(number, args):
     """Run and save the complete preprocessing pipeline for one benchmark.
 
@@ -308,6 +315,7 @@ def process(number, args):
     print(f"benchmark{number}: {len(train):,} train / {len(test):,} test; {len(features)} features; {len(classes)} classes", flush=True)
 
 
+# read preprocessing options and process the selected benchmarks
 def main():
     """Parse CLI options, validate them and process selected benchmarks in order."""
     # Defaults cover all ten datasets; flags allow smaller runs and custom paths.
